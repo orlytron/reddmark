@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Izaiah Rojas, ReddMark</title>
-<meta name="claude:search" content="Portfolio website for a Los Angeles videographer, drone pilot and editor. The first screen is an editing timeline that plays by itself and loops forever, biggest names first, with filmed, edited and photo tracks. Drag or click a clip to jump. Below is a sentence naming the people he has filmed, edited and photographed for, then brand logos, a bio and contact. Also a filmmaker portfolio, shooter-editor reel, hire page.">
+<meta name="claude:search" content="Portfolio website for a Los Angeles videographer, drone pilot and editor. The first screen is an editing timeline that plays by itself and loops forever, biggest names first, with filmed, edited and photo tracks. Drag or click a clip to jump. Below is a sentence naming the people he has shot for and edited for, then brand logos, a bio and contact. Also a filmmaker portfolio, shooter-editor reel, hire page.">
 <meta name="description" content="Izaiah Rojas is a videographer, drone pilot and editor in Los Angeles. Credits include MrBeast, Airrack, Unspeakable, ArnieTex, Hyundai, iHeartRadio, VidCon and VidSummit.">
 <style>
 @font-face{font-family:Mona;src:url(fonts/mona.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
@@ -72,8 +72,12 @@ header .sp{margin-left:auto}
 <style>
 #work{background:#0f1c44;color:#fff;padding-block:clamp(64px,8vw,136px) clamp(60px,7vw,116px)}#work .in{max-width:1500px;margin:auto}
 #work h2{font-size:clamp(28px,4.1vw,66px);line-height:1.34;letter-spacing:-.03em;font-weight:500;text-wrap:pretty}
-#work h2 em{font-style:normal;white-space:nowrap;font-weight:650}
-.g{white-space:nowrap}.p{font-weight:650;text-decoration:none}a.p:hover{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.16em}
+#work h2 em{font-style:normal;white-space:nowrap;font-weight:650;color:var(--k)}
+.sh{--k:#86bdff}.ed{--k:#f3c463}
+.g{white-space:nowrap}.p{position:relative;font-weight:650;text-decoration:none;transition:color .15s}.p:hover,.p:focus-visible{color:var(--k)}
+.p small{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translate(-50%,5px);opacity:0;pointer-events:none;background:#fff;color:#0a1330;border-radius:99px;padding:7px 13px;font-size:15px;line-height:1;font-weight:650;letter-spacing:-.01em;transition:opacity .15s,transform .15s;z-index:2}
+.p small::after{content:"";position:absolute;left:50%;top:100%;margin:-1px 0 0 -6px;border:6px solid transparent;border-top-color:#fff;border-bottom:0}
+.p:hover small,.p:focus-visible small{opacity:1;transform:translate(-50%,0)}
 .p img{display:inline-block;width:1.08em;height:1.08em;border-radius:50%;vertical-align:-.22em;margin-right:.2em}
 #work .also{font-size:clamp(19px,1.9vw,28px);font-weight:500;line-height:1.35;letter-spacing:-.015em;margin:clamp(56px,6.5vw,108px) 0 clamp(34px,3.6vw,56px)}
 .logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(34px,4vw,60px) clamp(28px,6vw,96px);align-items:center;justify-items:center}
@@ -81,7 +85,7 @@ header .sp{margin-left:auto}
 @media(max-width:760px){.logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 34px}.logos img{max-height:calc(var(--h)*.88)}}
 </style>
 <section id="work"><div class="pad"><div class="in">
-<h2>So far I’ve gotten to <em style="color:#86bdff">film</em> for <span class="g"><a class="p" href="#top" data-who="MrBeast"><img src="img/c0.webp" alt="">MrBeast</a>,</span> <span class="g"><a class="p" href="#top" data-who="Airrack"><img src="img/c1.webp" alt="">Airrack</a>,</span> <span class="g"><a class="p" href="#top" data-who="Manuel Boza"><img src="img/c2.webp" alt="">Manuel Boza</a></span> and <span class="g"><a class="p" href="#top" data-who="Jack Gordon"><img src="img/c3.webp" alt="">Jack Gordon</a>,</span> <em style="color:#f3c463">edit</em> for <span class="g"><a class="p" href="#top" data-who="Unspeakable"><img src="img/c5.webp" alt="">Unspeakable</a>,</span> <span class="g"><a class="p" href="#top" data-who="ArnieTex"><img src="img/c4.webp" alt="">ArnieTex</a>,</span> <span class="g"><a class="p" href="#top" data-who="Tyler Blanchard"><img src="img/c8.webp" alt="">Tyler Blanchard</a></span> and <span class="g"><a class="p" href="#top" data-who="SupEfron"><img src="img/c9.webp" alt="">SupEfron</a>,</span> <em style="color:#ff9a72">take photos</em> of <span class="g"><a class="p" href="#top" data-who="Chris Do"><img src="img/c6.webp" alt="">Chris Do</a>,</span> and work with <span class="g"><span class="p"><img src="img/c7.webp" alt="">Codie Sanchez</span>.</span></h2>
+<h2>So far I’ve <em style="--k:#86bdff">shot</em> for <span class="sh"><span class="g"><a class="p" href="#top" data-who="MrBeast"><img src="img/c0.webp" alt="">MrBeast<small>532M subscribers</small></a>,</span> <span class="g"><a class="p" href="#top" data-who="Airrack"><img src="img/c1.webp" alt="">Airrack<small>19.8M subscribers</small></a>,</span> <span class="g"><a class="p" href="#top" data-who="Chris Do"><img src="img/c6.webp" alt="">Chris Do<small>2.83M subscribers</small></a>,</span> <span class="g"><span class="p" tabindex="0"><img src="img/c7.webp" alt="">Codie Sanchez<small>2.29M subscribers</small></span>,</span> <span class="g"><a class="p" href="#top" data-who="Manuel Boza"><img src="img/c2.webp" alt="">Manuel Boza<small>1.04M subscribers</small></a></span> and <span class="g"><a class="p" href="#top" data-who="Jack Gordon"><img src="img/c3.webp" alt="">Jack Gordon<small>879K subscribers</small></a>,</span></span> and <em style="--k:#f3c463">edited</em> for <span class="ed"><span class="g"><a class="p" href="#top" data-who="Unspeakable"><img src="img/c5.webp" alt="">Unspeakable<small>20.2M subscribers</small></a>,</span> <span class="g"><a class="p" href="#top" data-who="ArnieTex"><img src="img/c4.webp" alt="">ArnieTex<small>1.38M subscribers</small></a>,</span> <span class="g"><a class="p" href="#top" data-who="Tyler Blanchard"><img src="img/c8.webp" alt="">Tyler Blanchard<small>5.18M subscribers</small></a></span> and <span class="g"><a class="p" href="#top" data-who="SupEfron"><img src="img/c9.webp" alt="">SupEfron<small>850K subscribers</small></a>.</span></span></h2>
 <p class="also">These folks have had me around, too.</p><ul class="logos"><li><img src="img/g-walmart.png" alt="Walmart" style="--h:50px"></li><li><img src="img/g-adobe.svg" alt="Adobe" style="--h:64px"></li><li><img src="img/g-dodgers.png" alt="Los Angeles Dodgers" style="--h:104px"></li><li><img src="img/g-hyundai.png" alt="Hyundai" style="--h:36px"></li><li><img src="img/g-imageandfilm.png" alt="IMAGEANDFILM" style="--h:34px"></li><li><img src="img/g-iheart.png" alt="iHeartRadio" style="--h:70px"></li><li><img src="img/g-vidcon.png" alt="VidCon" style="--h:94px"></li><li><img src="img/g-vidsummit.png" alt="VidSummit" style="--h:48px"></li></ul></div></div></section>
 
 <style>
@@ -119,10 +123,10 @@ const C={MrBeast:[0,'532M'],Airrack:[1,'19.8M'],Unspeakable:[5,'20.2M'],'Tyler B
 const who=c=>`<span class="who"><span><b>${c}</b><small>${C[c][1]} subscribers</small></span><img src="img/c${C[c][0]}.webp" alt=""></span>`;
 // The running order. Biggest names first, with the cooking videos threaded through as quick cuts. It loops forever.
 // To add a video, add a line where you want it. The last number before the end is how many seconds it holds the screen.
-// [title, short name for the clip, roles (F filmed, E edited, P photographed), whose channel, views (kept for reference, not shown), YouTube id, images, seconds, 1 if the credit still needs confirming]
+// [title, short name for the clip, roles (F filmed, E edited, P photographed, FE and FP for both), whose channel, views (kept for reference, not shown), YouTube id, images, seconds, 1 if the credit still needs confirming]
 const J=[
 ["2,000 People Fight for $5,000,000","2,000 People Fight for $5,000,000","F","MrBeast","218M","gs8qfL9PNac",["l1"],6.5],
-["Chris Do and Dan Martell","Chris Do and Dan Martell","P","Chris Do","","wNJbfr-xSkY",["l0"],4.5],
+["Chris Do and Dan Martell","Chris Do and Dan Martell","FP","Chris Do","","wNJbfr-xSkY",["l0"],4.5],
 ["SECRET RED MARINADE Recipe","Red Marinade","E","ArnieTex","1.3M","eUfZBIMeNNk",["l2"],2.4],
 ["SLOW COOKER CARNITAS","Carnitas","E","ArnieTex","714K","UP8yy3HW8zw",["n0"],2,1],
 ["I Gave Scammers Instant Karma","I Gave Scammers Instant Karma","F","Airrack","18.6M","nh7ODfOcmLA",["f1"],4.8],
@@ -147,10 +151,10 @@ const J=[
 ["I Stopped Crime as a Real Life Superhero","I Stopped Crime as a Real Life Superhero","FE","Manuel Boza","1M","hpB5cyBXVpM",["f7"],4.4],
 ["The Easiest CARNE CON PAPAS Recipe","Carne con Papas","E","ArnieTex","132K","emlgb7HVu8U",["n3"],2,1],
 ["Penalties But the Balls Get More Painful","Painful Penalties","E","SupEfron","707K","9cQrZGwVcuE",["n10"],2.8]];
-const PX=46,col={F:'#86bdff',E:'#f3c463',P:'#ff8455',FE:'linear-gradient(#86bdff 55%,#f3c463 55%)'},did={F:'Videographer',E:'Editor',P:'Photographer',FE:'Videographer and editor'},soft=/^v\d/;
+const PX=46,col={F:'#86bdff',E:'#f3c463',P:'#ff8455',FP:'#86bdff',FE:'linear-gradient(#86bdff 55%,#f3c463 55%)'},did={F:'Videographer',E:'Editor',P:'Photographer',FP:'Videographer and photographer',FE:'Videographer and editor'},soft=/^v\d/;
 // Lanes: 0 filmed, 1 and 2 edited, 3 photos. A clip runs on past the next cut until its own lane is needed again.
 const Y=[[31,46],[80,38],[121,38],[162,46]],S=[];let W=0;J.forEach(j=>{S.push(W);W+=Math.round(j[7]*PX)});
-const lanes=[[],[],[],[]];J.forEach((j,i)=>{const r=j[2];if(r==='F')lanes[0].push(i);else if(r==='P')lanes[3].push(i);else if(r==='FE'){lanes[0].push(i);lanes[1].push(i)}else{const e=l=>lanes[l].at(-1)??-1;lanes[e(2)<=e(1)?2:1].push(i)}});
+const lanes=[[],[],[],[]];J.forEach((j,i)=>{const r=j[2];if(r==='F'||r==='FP')lanes[0].push(i);else if(r==='P')lanes[3].push(i);else if(r==='FE'){lanes[0].push(i);lanes[1].push(i)}else{const e=l=>lanes[l].at(-1)??-1;lanes[e(2)<=e(1)?2:1].push(i)}});
 const nextIn=(l,i)=>{const a=lanes[l],k=a.indexOf(i);return k<a.length-1?S[a[k+1]]:S[a[0]]+W};
 const clip=(i,y,h,w)=>`<button data-i="${i}" class="${J[i][2]==='FE'?'wide':''}" style="left:${S[i]}px;width:${w}px;top:${y}px;height:${h}px;--c:${col[J[i][2]]}" title="${J[i][0].replace(/"/g,'&quot;')}"><b>${J[i][1]}</b><i style="background-image:url(img/${J[i][6][0]}k.webp)"></i></button>`;
 let H='';J.forEach((j,i)=>{const d=Math.round(j[7]*PX),r=j[2],ls=r==='FE'?[0,1]:[lanes.findIndex(l=>l.includes(i))],room=Math.min(...ls.map(l=>nextIn(l,i)))-S[i]-2;
