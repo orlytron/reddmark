@@ -12,4 +12,4 @@
 - No photo strips. Seven circle pictures of Izaiah in his section: his color headshot with "Hi, I’m Izaiah" as his speech bubble, and six smaller ones spread along the top edge, overlapping it. They never touch each other or the logos above.
 - Skills: one small menu under the Photos track. Hover opens Camera work, Editing and Software, each with its own short list.
 - Contact is one short, active line and the email.
-- Colors: black, grey and white across the whole page, like his original site. Color comes only from the thumbnails, his photos and the thin red progress bar. Timeline clips are white (filmed), light grey (edited) and mid grey (photos); their pictures are grey until a clip plays. This replaces the earlier blue, gold and coral.
+- Colors: black, grey and white across the whole page, like his original site. Color comes only from the thumbnails, his photos and the thin red progress bar. Timeline clips are white (filmed), light grey (edited) and mid grey (photos), with their pictures in full color. This replaces the earlier blue, gold and coral.
