@@ -7,6 +7,7 @@ Website for Izaiah Rojas (reddmark.com). Plain HTML, no build step. `main` is th
 - `vercel.json`: hides the site from search engines. Remove the `X-Robots-Tag` line at launch.
 
 ## Before launch
+- Chris Do episode: The Futur Podcast credits other people (@rodrigotasca, @Tascastudios) for camera and editing. Keep Izaiah as photographer unless he confirms more.
 - Confirm every credit marked "credit to confirm" (ArnieTex 2026), then remove the last `1` on that line.
 - Get approval for the video frames, channel images and brand logos.
 - Confirm the work behind the Walmart and Dodgers logos.

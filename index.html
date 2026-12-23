@@ -123,16 +123,17 @@ footer{background:#0a1330;color:#ccd6f2;border-top:1px solid #2b3b70;display:fle
 <script>
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const C={MrBeast:[0,'532 million'],Airrack:[1,'19.8 million'],'Manuel Boza':[2,'1.04 million'],'Jack Gordon':[3,'879 thousand'],ArnieTex:[4,'1.38 million'],'Unspeakable Studios':[5,'4.71 million']};
+const C={MrBeast:[0,'532 million'],Airrack:[1,'19.8 million'],'Manuel Boza':[2,'1.04 million'],'Jack Gordon':[3,'879 thousand'],ArnieTex:[4,'1.38 million'],'Unspeakable Studios':[5,'4.72 million']};
 // Biggest videos first, with photo jobs mixed in. To add a video, add a line.
 // [title, roles (F filmed, E edited, P photographed), channel, views, big number, YouTube id, images, date, 1 if the credit still needs confirming]
 const J=[
 ["2,000 People Fight for $5,000,000","F","MrBeast",218265975,"218M","gs8qfL9PNac",["l1"],"Dec 2024"],
-["Chris Do","P","",0,"","",["l0"],"2025"],
+["Chris Do and Dan Martell","P","",0,"","wNJbfr-xSkY",["l0"],"The Futur Podcast, 2025"],
 ["I Gave Scammers Instant Karma","F","Airrack",18690730,"18.6M","nh7ODfOcmLA",["f1"],"May 2025"],
 ["Drive Thru A.I. Robot Prank","F","Airrack",16137703,"16.1M","t-oLGxzHyWQ",["f2"],"Jun 2025"],
 ["VidSummit","P","",0,"","",["l3","l4","l5"],"2024 and 2025"],
 ["*SNEAKING* Onto The Set of Cobra Kai","FE","Manuel Boza",4588563,"4.5M","jZeEsVyjnrQ",["f3"],"May 2024"],
+["Unbreakable Cube VS World's Biggest Trampoline!","E","Unspeakable Studios",3861744,"3.8M","n3qfLCu0TP0",["f8"],"May 2026",1],
 ["Ages 1 - 100 Try Apple Vision Pro","F","Jack Gordon",3346346,"3.3M","VME4T0sFlV4",["f4"],"Feb 2024"],
 ["iHeartRadio x Hyundai","P","",0,"","",["hy"],"2024"],
 ["SECRET RED MARINADE Recipe","E","ArnieTex",1333918,"1.3M","eUfZBIMeNNk",["l2"],"Jun 2025"],
@@ -141,22 +142,23 @@ const J=[
 ["I Stopped Crime as a Real Life Superhero","FE","Manuel Boza",1007317,"1M","hpB5cyBXVpM",["f7"],"May 2025"],
 ["Giant Gameboard in an ABANDONED TOY FACTORY","E","Unspeakable Studios",923984,"923K","5ZXpbRAxn8o",["v2"],"Apr 2026"],
 ["How to make ELOTES","E","ArnieTex",803001,"803K","L1nR336Amzk",["v4"],"Apr 2025"],
+["The Ultimate BIRRIA de Res Recipe Guide","E","ArnieTex",583886,"583K","GrHKQdRHNt8",["f9"],"Jan 2026",1],
+["Easy Sweet Heat Pickles Recipe","E","ArnieTex",133314,"133K","PoWJcrvZjeE",["a2"],"Aug 2026",1],
 ["Hitting My Friend With a Cinder Block","E","",0,"","",["v10"],"Short"],
 ["Penalties But The Balls Get More Painful","E","",0,"","",["v11"],"Short"],
 ["SLOW COOKER CARNITAS","E","ArnieTex",714319,"714K","UP8yy3HW8zw",["a0"],"Oct 2026",1],
 ["SLOW COOKER CALDO DE RES","E","ArnieTex",205933,"205K","bbwBMgt_lhk",["a1"],"Dec 2026",1],
-["Easy Sweet Heat Pickles Recipe","E","ArnieTex",133314,"133K","PoWJcrvZjeE",["a2"],"Aug 2026",1],
 ["The Easiest CARNE CON PAPAS Recipe","E","ArnieTex",132307,"132K","emlgb7HVu8U",["a3"],"Sep 2026",1],
 ["Two Recipes for BBQ PORK STEAKS","E","ArnieTex",128454,"128K","iASC79N_kIQ",["a4"],"Nov 2026",1],
 ["The FAMOUS RED MARINADE Recipe for POLLO ASADO","E","ArnieTex",124038,"124K","LPlOuCmSMOU",["a5"],"Jun 2026",1],
 ["The Most Misunderstood Cut of Beef “for” Fajitas!","E","ArnieTex",110142,"110K","KoeJyibreYU",["a6"],"Sep 2026",1],
 ["SLOW COOKER CHILI","E","ArnieTex",85733,"85K","yIc3CWnQxTE",["a7"],"Dec 2026",1]];
-const LOOP=14,col={F:'#86bdff',E:'#f3c463',P:'#ff8455',FE:'linear-gradient(#86bdff 50%,#f3c463 50%)'},row={F:'2',E:'3',P:'4',FE:'2/4'},did={F:'Videographer',E:'Editor',P:'Photographer',FE:'Videographer and editor'},soft=/^[av]\d/;
-$('rows').innerHTML=J.map((j,i)=>{const w=Math.round(168+Math.sqrt(j[3]/1e6)*15);return `<span style="grid-column:${i+1}">${j[4]?j[4]+' views':j[7]}</span><button data-i="${i}" aria-pressed="false" class="${j[1]==='FE'?'wide':''}" style="grid-column:${i+1};grid-row:${row[j[1]]};width:${w}px;height:100%;--c:${col[j[1]]}"><b>${j[0]}</b><i style="background-image:url(img/${j[6][0]}k.webp)"></i></button>`}).join('');
+const LOOP=17,col={F:'#86bdff',E:'#f3c463',P:'#ff8455',FE:'linear-gradient(#86bdff 50%,#f3c463 50%)'},row={F:'2',E:'3',P:'4',FE:'2/4'},did={F:'Videographer',E:'Editor',P:'Photographer',FE:'Videographer and editor'},soft=/^[av]\d/;
+$('rows').innerHTML=J.map((j,i)=>{const w=Math.round(168+Math.sqrt(j[3]/1e6)*15);return `<span style="grid-column:${i+1}">${j[4]?j[4]+' views':j[7].replace('The Futur Podcast, ','')}</span><button data-i="${i}" aria-pressed="false" class="${j[1]==='FE'?'wide':''}" style="grid-column:${i+1};grid-row:${row[j[1]]};width:${w}px;height:100%;--c:${col[j[1]]}"><b>${j[0]}</b><i style="background-image:url(img/${j[6][0]}k.webp)"></i></button>`}).join('');
 const T=$('track'),V=$('view'),clips=[...$('rows').querySelectorAll('button')];
 let cur=-1,frame=0,playing=false,pos=0,last=0,vis=true;
 const x0=()=>clips[0].offsetLeft,start=i=>clips[i].offsetLeft-x0();
-const pic=n=>{V.querySelectorAll(':scope>img,:scope>i').forEach(e=>e.remove());const s=soft.test(n);if(s){const b=document.createElement('i');b.style.backgroundImage=`url(img/${n}k.webp)`;V.prepend(b)}const m=new Image();m.src=`img/${n}.webp`;m.alt=J[cur][0];m.className=s?'sm':'';m.style.setProperty('--y',{l1:'14%',l2:'8%',l3:'6%',l4:'10%',l5:'2%',l0:'20%',f7:'10%',f1:'8%',f4:'30%'}[n]||'25%');s?V.children[0].after(m):V.prepend(m)};
+const pic=n=>{V.querySelectorAll(':scope>img,:scope>i').forEach(e=>e.remove());const s=soft.test(n);if(s){const b=document.createElement('i');b.style.backgroundImage=`url(img/${n}k.webp)`;V.prepend(b)}const m=new Image();m.src=`img/${n}.webp`;m.alt=J[cur][0];m.className=s?'sm':'';m.style.setProperty('--y',{l1:'14%',l2:'8%',l3:'6%',l4:'10%',l5:'2%',l0:'20%',f7:'10%',f1:'8%',f4:'30%',f8:'12%',f9:'4%'}[n]||'25%');s?V.children[0].after(m):V.prepend(m)};
 const show=i=>{if(i===cur)return;cur=i;frame=0;const [t,r,c,n,big,id,im,d,tbc]=J[i];clips.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));pic(im[0]);
 $('now').innerHTML=c?`<p><img src="img/c${C[c][0]}.webp" alt=""><span style="font-size:1em;font-weight:600;opacity:1">${c}<span>${C[c][1]} subscribers</span></span></p><b>${big}<small>views</small></b>`:`<b class="txt">${t}</b>`;
 $('line').innerHTML=`<b>${did[r]}${tbc?', credit to confirm':''}</b> &nbsp;${t}<i style="font-style:normal">, ${d}</i>`;['watch','big'].forEach(k=>{$(k).hidden=!id;$(k).href=id?'https://www.youtube.com/watch?v='+id:'#'});if(open)id?embed():shut()};
