@@ -28,11 +28,11 @@ p{margin:0}a{color:inherit}img{display:block}button{font:inherit;color:inherit;c
 header{display:flex;align-items:center;gap:24px;padding-block:14px}
 header a{text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:14px}header a:hover{text-decoration:underline;text-underline-offset:5px}
 header .sp{margin-left:auto}
-.say{margin-top:auto;display:grid;grid-template-columns:minmax(0,1fr) 330px;align-items:end;gap:20px 40px;padding-bottom:18px}
-.say h1{font-size:clamp(24px,2.3vw,36px);line-height:1.12;letter-spacing:-.025em;font-weight:650}.say h1 span{display:block}
-.now{height:64px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end}
-.now .txt{font-size:clamp(20px,1.8vw,27px);line-height:1.12;font-weight:650;font-stretch:108%;letter-spacing:-.025em;text-align:right;text-wrap:balance}
-.who{display:flex;align-items:center;gap:14px}.who img{width:58px;height:58px;border-radius:50%;flex:none}.who>span{text-align:right}
+.say{margin-top:auto;padding-bottom:18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.now{height:64px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
+.now .txt{font-size:clamp(20px,1.8vw,27px);line-height:1.12;font-weight:650;font-stretch:108%;letter-spacing:-.025em;max-width:15em;text-wrap:balance}
+.who{display:flex;flex-direction:row-reverse;align-items:center;gap:14px}.who img{width:58px;height:58px;border-radius:50%;flex:none}
 .who b{display:block;font-size:clamp(20px,1.8vw,27px);line-height:1.12;font-weight:650;font-stretch:108%;letter-spacing:-.025em}.who small{display:block;font-size:14px;font-weight:500;margin-top:3px;line-height:1.2}
 #view iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3;background:#000}
 #view.on>header,#view.on>.say,#view.on::after,#view.on>#big{visibility:hidden}
@@ -57,13 +57,13 @@ header .sp{margin-left:auto}
 .key span{align-self:center;color:var(--c)}
 .key::after{content:"";position:absolute;right:-10px;top:0;border:9px solid transparent;border-top:12px solid #fff}
 @media(max-width:760px){header{gap:16px}header .opt{display:none}
-.say{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:14px}.now{height:56px;order:-1;align-items:flex-start}.now .txt{font-size:22px;text-align:left}.who{flex-direction:row-reverse}.who>span{text-align:left}.who img{width:50px;height:50px}.say h1{font-size:24px}
+.say{padding-bottom:22px}.now{height:56px}.now .txt{font-size:22px;padding-right:80px}.who img{width:50px;height:50px}
 #view>img.sm{width:auto;left:18px;right:18px;inset-block:74px auto;width:calc(100% - 36px)}
 .tl{--ph:92px}.key{font-size:13px;padding-left:10px}.bar a span{display:none}.bar p i{display:none}}
 </style>
 <section id="top">
 <div id="view"><header class="pad"><a href="#top" aria-label="Izaiah Rojas, back to top"><span class="logo"></span>Izaiah Rojas</a><a class="sp" href="#work">Work</a><a class="opt" href="#skills">Skills</a><a class="opt" href="#meet">Meet Izaiah</a><a href="#contact">Contact</a></header>
-<div class="say pad"><h1><span>You bring it to life.</span><span>I capture it.</span></h1><div class="now" id="now"></div></div><a id="big" href="#" aria-label="Play this video"><svg viewBox="0 0 18 18"><path d="M4 1.5 16 9 4 16.5Z"/></svg></a></div>
+<div class="say pad"><h1 class="sr">Izaiah Rojas, videographer, drone pilot, photographer and editor in Los Angeles</h1><div class="now" id="now"></div></div><a id="big" href="#" aria-label="Play this video"><svg viewBox="0 0 18 18"><path d="M4 1.5 16 9 4 16.5Z"/></svg></a></div>
 <div class="bar pad"><button id="play" aria-label="Pause"><svg viewBox="0 0 18 18"><path/></svg></button><p id="line"></p><a id="watch" href="#">Play video</a></div>
 <div class="tl"><div id="track" tabindex="0" role="region" aria-label="Timeline of his work. Use the arrow keys to move between videos."><div id="rows"></div></div>
 <div class="key" aria-hidden="true"><span></span><span style="--c:#86bdff">Filmed</span><span style="--c:#f3c463">Edited</span><span style="--c:#ff8455">Photos</span></div></div>
@@ -96,23 +96,23 @@ header .sp{margin-left:auto}
 @media(max-width:820px){.hi{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="meet"><div class="pad"><div class="hi"><div><h2>Hi, I’m Izaiah</h2><p class="big">I’m usually the one with the camera. I’m always happy to be there.</p></div>
-<div><p>In 2020, I found out being a camera guy is pretty fun. The best decision I ever made was making it my job.</p><p>Since then, it’s been cliff jumping over 50-foot falls, visiting Area 51, sneaking onto the set of Cobra Kai, getting scammers back, watching 2,000 people fight for $5 million, and learning how to make a mean pollo asado (ask me for a bag).</p><p>I’m just grateful people keep inviting me to play.</p></div></div></div>
+<div><p>In 2020, I found out being a camera guy is pretty fun. The best decision I ever made was making it my job.</p><p>Since then, it’s been cliff jumping over 50-foot falls, visiting Area 51, sneaking onto the set of Cobra Kai, getting scammers back, watching 2,000 people fight for $5 million, and learning how to make a mean pollo asado (ask me for a bag), and much, much more.</p><p>I’m just grateful people keep inviting me to play.</p></div></div></div>
 </section>
 
 <style>
 #skills{background:#060c20;color:#fff;padding-block:clamp(60px,7vw,112px) clamp(30px,3vw,50px)}#skills .in{max-width:1500px;margin:auto}
-#menu{display:flex;flex-wrap:wrap;gap:0 clamp(26px,3.6vw,62px);min-height:clamp(440px,calc(6.6vw + 356px),470px);align-content:flex-start}
-.m{position:relative}.m>button{border:0;background:none;padding:0;color:#fff;font-size:clamp(46px,6.6vw,108px);line-height:1.12;font-weight:600;font-stretch:108%;letter-spacing:-.045em;transition:color .15s}
+#menu{display:flex;align-items:flex-start;gap:0 clamp(18px,2.9vw,56px);min-height:clamp(420px,calc(5.2vw + 362px),460px);align-content:flex-start}
+.m{position:relative}.m>button{border:0;background:none;padding:0;color:#fff;white-space:nowrap;font-size:clamp(32px,4.9vw,84px);line-height:1.14;font-weight:600;font-stretch:108%;letter-spacing:-.045em;transition:color .15s}
 .m>button:hover,.m>button[aria-expanded=true]{color:var(--c)}
 .m>button svg{display:none}
-.m ul{position:absolute;left:0;top:calc(100% + 14px);z-index:3;list-style:none;margin:0;padding:8px;width:clamp(330px,31vw,440px);background:#16234d;border-radius:8px;box-shadow:0 18px 50px #0007}
+.m ul{position:absolute;left:0;top:calc(100% + 14px);z-index:3;list-style:none;margin:0;padding:8px;width:clamp(340px,33vw,470px);background:#16234d;border-radius:8px;box-shadow:0 18px 50px #0007}
 .m:last-child ul{left:auto;right:0}.m ul[hidden]{display:none}
-.m li>*{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:44px;padding:6px 14px;border-radius:5px;font-size:18px;font-weight:600;line-height:1.25;text-decoration:none}
+.m li>*{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:44px;padding:6px 14px;border-radius:5px;font-size:18px;font-weight:600;line-height:1.25;text-decoration:none}
 .m li i{font-style:normal;font-weight:500;font-size:16px;color:#b9c5e8;text-align:right}
 .m li>*:hover,.m li>a:focus-visible{background:var(--c);color:#0a1330;outline:0}.m li>*:hover i,.m li>a:focus-visible i{color:#0a1330}
 @media(max-width:820px){#menu{display:block;min-height:0}.m{border-top:1px solid #2b3b70}.m:last-child{border-bottom:1px solid #2b3b70}
 .m>button{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:42px;padding:10px 0;text-align:left}.m>button svg{display:block;width:18px;height:18px;fill:currentColor;transition:transform .2s}.m>button[aria-expanded=true] svg{transform:rotate(90deg)}
-.m ul{position:static;width:auto;margin-bottom:18px;box-shadow:none}}
+.m ul{position:static;width:auto;margin-bottom:18px;box-shadow:none}.m li>*{font-size:16px;padding-inline:10px}.m li i{font-size:14px}}
 #contact{background:#060c20;color:#fff;padding-block:clamp(40px,4vw,70px) clamp(64px,7vw,112px)}
 #contact .c{max-width:1500px;margin:auto;display:flex;flex-wrap:wrap;gap:26px 60px;align-items:flex-end;justify-content:space-between}
 #contact h2{font-size:clamp(28px,3vw,46px);line-height:1.18;max-width:17em}
@@ -122,7 +122,7 @@ header .sp{margin-left:auto}
 footer{background:#060c20;color:#ccd6f2;border-top:1px solid #2b3b70;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;padding-block:20px;font-size:15px}footer .logo{color:#fff;margin-right:auto}footer a{min-height:44px;display:inline-flex;align-items:center}
 </style>
 <section id="skills" aria-label="What Izaiah does"><div class="pad"><div class="in"><div id="menu"></div></div></div></section>
-<section id="contact"><div class="pad"><div class="c"><div><h2>If you ever need an extra pair of hands, I’m around.</h2>
+<section id="contact"><div class="pad"><div class="c"><div><h2>Let’s go make something fun.</h2>
 <a class="mail" href="mailto:Izaiah@reddmark.com">Izaiah@reddmark.com</a></div>
 <div class="acts"><button class="go" id="copy">Copy email</button><a href="https://www.instagram.com/izaiaharojas/">Instagram, @izaiaharojas</a></div></div></div></section>
 <footer class="pad"><span class="logo" role="img" aria-label="ReddMark"></span><a href="#top">Back to the top</a><a href="#work">Work</a><a href="#meet">Meet Izaiah</a><a href="#skills">Skills</a></footer>
@@ -209,13 +209,14 @@ T.addEventListener('click',e=>{if(mv){e.preventDefault();e.stopPropagation();mv=
 new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(V);
 move(0);icon();requestAnimationFrame(tick);if(!calm)setTimeout(play,900);
 
-// The skills menus. To add one, add a line: [skill, what shows on the right, whose clip it jumps to (optional)].
+// The skills menus: what he can do, not who he did it for. To add one, add a line: [skill, note on the right].
 const M=[
-["Shoot","#86bdff",[["Game shows","MrBeast","MrBeast"],["Pranks","Airrack","Airrack"],["Podcasts","Chris Do","Chris Do"],["Interviews","Glen Powell"],["Social experiments","Jack Gordon","Jack Gordon"],["Drone","I’m the pilot"]]],
-["Edit","#f3c463",[["Long videos","Unspeakable","Unspeakable"],["Cooking","ArnieTex","ArnieTex"],["Shorts","Tyler Blanchard","Tyler Blanchard"],["Captions and graphics","SupEfron","SupEfron"],["Things I also shot","Manuel Boza","Manuel Boza"]]],
-["Photos","#ff9a72",[["Conferences","VidSummit","VidSummit"],["Conventions","VidCon","VidCon"],["Cars","Hyundai","iHeartRadio x Hyundai"],["On set","Chris Do","Chris Do"]]],
-["Software","#b8a6ff",[["Premiere Pro","Pr"],["After Effects","Ae"],["Photoshop","Ps"],["Lightroom","Lr"],["Audition","Au"],["Illustrator","Ai"],["Media Encoder","Me"]]]];
-$('menu').innerHTML=M.map(([t,c,l],i)=>`<div class="m" style="--c:${c}"><button aria-expanded="false" aria-controls="m${i}">${t}<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 1.5 16 9 4 16.5Z"/></svg></button><ul id="m${i}" hidden>${l.map(([a,b,w])=>`<li>${w?`<a href="#top" data-who="${w}">`:'<span>'}${a}<i>${b}</i>${w?'</a>':'</span>'}</li>`).join('')}</ul></div>`).join('');
+["Camera","#86bdff",[["Canon","What I shoot on"],["Any other system","Happy to use yours"],["Video and photos","Both"],["Interviews","Sitting or walking"],["Run and gun","Comfortable shoes"]]],
+["Drone","#7fe0c3",[["DJI","What I fly"],["Aerial video and photos","Both"],["Hand launches","If there’s nowhere to land"]]],
+["Edit","#f3c463",[["Long videos","For YouTube"],["Shorts","Vertical"],["Captions and graphics","The fun part"],["Photo edits","Also me"],["My footage or yours","Either’s good"]]],
+["Software","#b8a6ff",[["Premiere Pro","Pr"],["After Effects","Ae"],["Photoshop","Ps"],["Lightroom","Lr"],["Audition","Au"],["Illustrator","Ai"],["Media Encoder","Me"]]],
+["On set","#ff9a72",[["Travel","I love it"],["Physical production","Happy to carry things"],["Big crews","I know where to stand"],["Small crews","Sometimes it’s just me"],["Live events","One shot at it"],["Strange locations","The stranger the better"]]]];
+$('menu').innerHTML=M.map(([t,c,l],i)=>`<div class="m" style="--c:${c}"><button aria-expanded="false" aria-controls="m${i}">${t}<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 1.5 16 9 4 16.5Z"/></svg></button><ul id="m${i}" hidden>${l.map(([a,b])=>`<li><span>${a}<i>${b}</i></span></li>`).join('')}</ul></div>`).join('');
 const mb=[...$('menu').querySelectorAll('.m>button')],openM=k=>mb.forEach((b,i)=>{b.setAttribute('aria-expanded',i===k);b.nextElementSibling.hidden=i!==k});openM(0);
 mb.forEach((b,i)=>{b.onclick=()=>openM(b.getAttribute('aria-expanded')==='true'&&innerWidth<=820?-1:i);
 b.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=(i+d+mb.length)%mb.length;mb[n].focus();openM(n)}}});
