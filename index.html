@@ -57,12 +57,15 @@ header .sp{margin-left:auto}
 .key span{align-self:center;color:var(--c)}
 .key{bottom:42px}
 #play{position:absolute;right:max(4vw,18px);bottom:0;height:42px;z-index:2;border:0;background:none;color:#fff;font-size:15px;font-weight:650;display:inline-flex;align-items:center;gap:9px;padding:0 0 0 14px}#play svg{width:14px;height:14px;fill:currentColor}#play:hover{color:#b8a6ff}
-#soft{position:relative;height:42px;border-top:1px solid #1d2a55}
-#soft summary{list-style:none;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px 0 max(4vw,18px);font-weight:650;font-size:15px;color:#b8a6ff;cursor:pointer}#soft summary::-webkit-details-marker{display:none}
-#soft summary svg{width:10px;height:10px;fill:currentColor;transition:transform .15s}#soft[open] summary svg{transform:rotate(180deg)}#soft summary:hover{color:#fff}
-#soft ul{position:absolute;left:max(calc(4vw - 14px),8px);bottom:calc(100% - 2px);z-index:4;list-style:none;margin:0;padding:8px 14px;background:#b8a6ff;color:#0a1330;border-radius:6px;font-size:15px;font-weight:600;line-height:30px;white-space:nowrap}
+#soft{position:relative;height:42px;border-top:1px solid #1d2a55}#soft button{border:0;background:none;display:flex;align-items:center;font-weight:650;font-size:15px}
+#skb{height:42px;gap:8px;padding:0 14px 0 max(4vw,18px);color:#b8a6ff}#skb svg{width:10px;height:10px;fill:currentColor}#skb:hover,#skb[aria-expanded=true]{color:#fff}
+#sk{position:absolute;left:max(calc(4vw - 14px),8px);bottom:calc(100% - 2px);z-index:5;list-style:none;margin:0;padding:6px;background:#fff;color:#0a1330;border-radius:12px;box-shadow:0 10px 34px #0008}#sk[hidden]{display:none}
+#sk>li>button{width:150px;height:38px;padding:0 10px;justify-content:space-between;color:inherit;border-radius:8px}#sk>li>button svg{width:11px;height:11px;fill:#7a83a3}
+#sk>.on>button{background:#e9e4ff}
+#sk ul{display:none;position:absolute;left:calc(100% + 6px);bottom:0;list-style:none;margin:0;padding:10px 18px;background:#fff;border-radius:12px;box-shadow:0 10px 34px #0008;font-size:15px;font-weight:500;line-height:30px;white-space:nowrap}#sk ul::before{content:"";position:absolute;inset:0 100% 0 -8px;width:8px}
+#sk>.on>ul{display:block}
 .key::after{content:"";position:absolute;right:-10px;top:0;border:9px solid transparent;border-top:12px solid #fff}
-@media(max-width:760px){#soft summary{padding-left:10px;font-size:13px}#soft ul{left:4px}header{gap:16px}header .opt{display:none}
+@media(max-width:760px){#skb{padding-left:10px;font-size:13px}#sk{left:4px}header{gap:16px}header .opt{display:none}
 #vw{font-size:14px;padding:7px 12px;bottom:20px;right:14px}
 .tl{--ph:92px}.key{font-size:13px;padding-left:10px}}
 </style>
@@ -71,7 +74,7 @@ header .sp{margin-left:auto}
 <h1 class="sr">Izaiah Rojas, videographer, drone pilot, photographer and editor in Los Angeles</h1><div class="say"><div id="now"></div><button id="shut" hidden>Close video</button></div><a id="big" href="#" aria-label="Play this video"><svg viewBox="0 0 18 18"><path d="M4 1.5 16 9 4 16.5Z"/></svg><span id="vw"></span><span id="pg"></span></a></div>
 <div class="tl"><div id="track" tabindex="0" role="region" aria-label="Timeline of his work. Use the arrow keys to move between videos."><div id="rows"></div></div>
 <button id="play"><svg viewBox="0 0 18 18" aria-hidden="true"><path/></svg><span></span></button>
-<details id="soft"><summary>Software<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6h12L9 14Z"/></svg></summary><ul><li>Premiere Pro</li><li>After Effects</li><li>Photoshop</li><li>Lightroom</li><li>Audition</li></ul></details>
+<div id="soft"><button id="skb" aria-expanded="false" aria-controls="sk">Skills<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 12h12L9 4Z"/></svg></button><ul id="sk" hidden><li><button aria-expanded="false">Camera work<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3v12l8-6Z"/></svg></button><ul><li>Canon systems</li><li>Sony systems</li><li>DJI systems</li></ul></li><li><button aria-expanded="false">Editing<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3v12l8-6Z"/></svg></button><ul><li>Premiere Pro</li><li>Final Cut Pro</li><li>CapCut</li></ul></li><li><button aria-expanded="false">Software<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3v12l8-6Z"/></svg></button><ul><li>After Effects</li><li>Photoshop</li><li>Lightroom</li><li>Audition</li><li>Excalibur</li><li>Watchtower</li></ul></li></ul></div>
 <div class="key" aria-hidden="true"><span></span><span style="--c:#86bdff">Filmed</span><span style="--c:#f3c463">Edited</span><span style="--c:#ff8455">Photos</span></div></div>
 </section>
 
@@ -95,15 +98,21 @@ header .sp{margin-left:auto}
 <p class="also">And I’ve had the opportunity to work with these amazing companies.</p><ul class="logos"><li><img src="img/g-walmart.png" alt="Walmart" style="--h:50px"></li><li><img src="img/g-adobe.svg" alt="Adobe" style="--h:64px"></li><li><img src="img/g-dodgers.png" alt="Los Angeles Dodgers" style="--h:104px"></li><li><img src="img/g-hyundai.png" alt="Hyundai" style="--h:36px"></li><li><img src="img/g-imageandfilm.png" alt="IMAGEANDFILM" style="--h:34px"></li><li><img src="img/g-iheart.png" alt="iHeartRadio" style="--h:70px"></li><li><img src="img/g-vidcon.png" alt="VidCon" style="--h:94px"></li><li><img src="img/g-vidsummit.png" alt="VidSummit" style="--h:48px"></li></ul></div></div></section>
 
 <style>
-#meet{background:#efc06a;padding-top:clamp(56px,7vw,100px)}
-.hi{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px 6vw;max-width:1500px;margin:auto;padding-bottom:clamp(56px,7vw,100px)}
-.hi h2{font-size:clamp(42px,6.6vw,100px);line-height:.96}.hi .big{font-size:clamp(21px,2vw,28px);line-height:1.34;font-weight:600;margin-top:22px;max-width:24em}
-.hi div+div{align-self:end}.hi div+div p{font-size:18px;max-width:52ch}.hi div+div p+p{margin-top:16px}
-@media(max-width:820px){.hi{grid-template-columns:minmax(0,1fr)}}
+#meet{background:#efc06a;position:relative;overflow:hidden}
+#meet .in{max-width:1500px;margin:auto;position:relative;padding:clamp(56px,5.4vw,90px) 0 clamp(56px,7vw,104px)}
+.me{border-radius:50%;object-fit:cover;aspect-ratio:1;height:auto}
+.hey{display:flex;align-items:center;gap:clamp(26px,2.8vw,46px)}.hey .me{width:clamp(200px,20vw,320px);flex:none}
+.hey h2{position:relative;background:#fff;border-radius:clamp(28px,3vw,48px);padding:.42em .6em .5em;font-size:clamp(40px,5vw,84px);line-height:1;white-space:nowrap}
+.hey h2::before{content:"";position:absolute;right:calc(100% - 14px);bottom:22%;width:40px;height:34px;background:#fff;clip-path:path("M40 0C30 14 16 26 0 32C16 36 32 34 40 30Z")}
+.far{position:absolute;right:0;top:-64px;width:clamp(170px,18.5vw,300px)}.near{position:absolute;right:clamp(150px,17vw,275px);top:-18px;width:clamp(110px,11.5vw,186px)}
+.hi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px 6vw;margin-top:clamp(36px,4vw,64px)}
+.hi .big{font-size:clamp(24px,2.5vw,40px);line-height:1.2;font-weight:600;letter-spacing:-.025em;text-wrap:balance;max-width:13em}
+.hi div p{font-size:clamp(18px,1.35vw,21px);max-width:56ch}.hi div p+p{margin-top:16px}
+@media(max-width:820px){#meet .in{padding-top:150px}.far{top:-34px;width:158px}.near{top:-16px;right:150px;width:112px}.hey{gap:20px}.hey .me{width:104px}.hey h2{font-size:clamp(26px,8vw,54px);border-radius:24px}.hey h2::before{width:28px;height:26px;right:calc(100% - 10px);clip-path:path("M28 0C20 10 10 18 0 22C10 26 22 26 28 22Z")}.hi{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="meet"><div class="pad"><div class="hi"><div><h2>Hi, I’m Izaiah</h2><p class="big">I’m usually the one with the camera. I’m always happy to be there.</p></div>
-<div><p>In 2020, I found out being a camera guy is pretty fun. The best decision I ever made was making it my job.</p><p>Since then, it’s been cliff jumping over 50-foot falls, visiting Area 51, sneaking onto the set of Cobra Kai, getting scammers back, watching 2,000 people fight for $5 million, and learning how to make a mean pollo asado (ask me for a bag), and much, much more.</p><p>I’m just grateful people keep inviting me to play.</p></div></div></div>
-</section>
+<section id="meet"><div class="pad"><div class="in"><img class="me near" src="img/me-lens.webp" alt="Izaiah looking down at a camera with a long lens"><img class="me far" src="img/me-drone.webp" alt="Izaiah launching a drone from his hand, camera on his hip">
+<div class="hey"><img class="me" src="img/me-face.webp" alt="Izaiah smiling"><h2>Hi, I’m Izaiah</h2></div>
+<div class="hi"><p class="big">I’m usually the one with the camera. I’m always happy to be there.</p><div><p>In 2020, I found out being a camera guy is pretty fun. The best decision I ever made was making it my job.</p><p>Since then, it’s been cliff jumping over 50-foot falls, visiting Area 51, sneaking onto the set of Cobra Kai, getting scammers back, watching 2,000 people fight for $5 million, and learning how to make a mean pollo asado (ask me for a bag), and much, much more.</p><p>I’m just grateful people keep inviting me to play.</p></div></div></div></div></section>
 
 <style>
 #contact{background:#060c20;color:#fff;padding-block:clamp(64px,7vw,112px) clamp(64px,7vw,112px)}
@@ -122,8 +131,8 @@ footer{background:#060c20;color:#ccd6f2;border-top:1px solid #2b3b70;display:fle
 <script>
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const C={MrBeast:[0,'532M'],Airrack:[1,'19.8M'],Unspeakable:[5,'20.2M'],'Tyler Blanchard':[8,'5.18M'],'Chris Do':[6,'2.83M'],'Codie Sanchez':[7,'2.29M'],ArnieTex:[4,'1.38M'],'Manuel Boza':[2,'1.04M'],'Jack Gordon':[3,'879K'],SupEfron:[9,'850K']};
-const who=c=>c?`<div class="who"><img src="img/c${C[c][0]}.webp" alt=""><span><b>${c}</b><small>${C[c][1]} subscribers</small></span></div>`:'';
+const C={MrBeast:[0,'532M'],Airrack:[1,'19.8M'],Unspeakable:[5,'20.2M'],'Tyler Blanchard':[8,'5.18M'],'Chris Do':[6,'2.83M'],'Codie Sanchez':[7,'2.29M'],ArnieTex:[4,'1.38M'],'Manuel Boza':[2,'1.04M'],'Jack Gordon':[3,'879K'],SupEfron:[9,'850K'],VidSummit:['b0'],VidCon:['b1'],Hyundai:['b2']};
+const who=c=>c?`<div class="who"><img src="img/c${C[c][0]}.webp" alt=""><span><b>${c}</b><small>${C[c][1]?C[c][1]+' subscribers':'Brand'}</small></span></div>`:'';
 // The running order. Biggest names first, with the cooking videos threaded through as quick cuts. It loops forever.
 // To add a video, add a line where you want it. The last number before the end is how many seconds it holds the screen.
 // [title, short name for the clip, roles (F filmed, E edited, P photographed, FE and FP for both), whose channel, views (kept for reference, not shown), YouTube id, images, seconds]
@@ -138,17 +147,17 @@ const J=[
 ["Sneaking Onto the Set of Cobra Kai","Sneaking Onto the Set of Cobra Kai","FE","Manuel Boza","4.5M","jZeEsVyjnrQ",["t7"],4.6],
 ["The Ultimate Birria de Res Recipe Guide","Birria","E","ArnieTex","583K","GrHKQdRHNt8",["t8"],2.2],
 ["Hitting My Friend With a Cinder Block","Hitting My Friend With a Cinder Block","E","Tyler Blanchard","31M","qqKwX3gBx_s",["n9"],3.6],
-["VidSummit","VidSummit","P","","","",["l3","l4","l5"],5.4],
+["Live at VidSummit","VidSummit","P","VidSummit","","",["l3","l4","l5"],5.4],
 ["The Most Misunderstood Cut of Beef for Fajitas","Fajitas","E","ArnieTex","110K","KoeJyibreYU",["t9"],2],
 ["Drive Thru A.I. Robot Prank","Drive Thru A.I. Robot Prank","F","Airrack","16.1M","t-oLGxzHyWQ",["t10"],4.6],
 ["Slow Cooker Caldo de Res","Caldo de Res","E","ArnieTex","205K","bbwBMgt_lhk",["t11"],2.1],
 ["Unbreakable Cube vs Lambo","Cube vs Lambo","E","Unspeakable","1.1M","FJG6Y-v_XJY",["t12"],3.4],
-["iHeartRadio x Hyundai","iHeartRadio x Hyundai","P","","","",["hy"],3.8],
+["iHeartRadio x Hyundai","iHeartRadio x Hyundai","P","Hyundai","","",["hy"],3.8],
 ["Easy Sweet Heat Pickles Recipe","Pickles","E","ArnieTex","133K","PoWJcrvZjeE",["t13"],2],
 ["The Famous Red Marinade Recipe for Pollo Asado","Pollo Asado","E","ArnieTex","124K","LPlOuCmSMOU",["t14"],2.1],
 ["Ages 1 - 100 Try Apple Vision Pro","Ages 1 - 100 Try Apple Vision Pro","F","Jack Gordon","3.3M","VME4T0sFlV4",["t15"],4.4],
 ["Two Recipes for BBQ Pork Steaks","Pork Steaks","E","ArnieTex","128K","iASC79N_kIQ",["t16"],2],
-["VidCon","VidCon","P","","","",["vc"],3.8],
+["Live at VidCon","VidCon","P","VidCon","","",["vc"],3.8],
 ["Giant Gameboard in an Abandoned Toy Factory","Giant Gameboard, Toy Factory","E","Unspeakable","923K","5ZXpbRAxn8o",["t17"],3.2],
 ["Slow Cooker Texas Chili","Texas Chili","E","ArnieTex","85K","yIc3CWnQxTE",["t18"],2],
 ["I Stopped Crime as a Real Life Superhero","I Stopped Crime as a Real Life Superhero","FE","Manuel Boza","1M","hpB5cyBXVpM",["t19"],4.4],
@@ -202,7 +211,13 @@ move(0);icon();requestAnimationFrame(tick);if(!calm)setTimeout(play,900);
 // Any name on the page jumps the timeline to that clip.
 document.querySelectorAll('[data-who]').forEach(a=>a.addEventListener('click',()=>{const i=J.findIndex(j=>j[3]===a.dataset.who||j[0]===a.dataset.who);if(i>=0){if(open)shut();go(S[i])}}));
 
-addEventListener('pointerdown',e=>{if(!$('soft').contains(e.target))$('soft').open=false});addEventListener('keydown',e=>{if(e.key==='Escape')$('soft').open=false});
+// Skills: opens on hover with a mouse, on tap with a finger.
+{const K=$('sk'),B=$('skb'),L=[...K.children];let bye;const pick=l=>L.forEach(x=>{x.classList.toggle('on',x===l);x.firstChild.setAttribute('aria-expanded',x===l)}),set=o=>{clearTimeout(bye);K.hidden=!o;B.setAttribute('aria-expanded',o);if(!o)pick(null)};
+const mouse=f=>e=>{if(e.pointerType==='mouse')f(e)};
+B.addEventListener('pointerenter',mouse(()=>set(true)));$('soft').addEventListener('pointerleave',mouse(()=>{bye=setTimeout(()=>set(false),260)}));K.addEventListener('pointerenter',mouse(()=>clearTimeout(bye)));
+let how='';B.addEventListener('pointerdown',e=>how=e.pointerType);B.onclick=()=>{set(how==='mouse'?true:K.hidden);how=''};
+L.forEach(l=>{l.addEventListener('pointerenter',mouse(()=>pick(l)));l.firstChild.onclick=()=>pick(l);l.firstChild.onfocus=()=>pick(l)});
+addEventListener('pointerdown',e=>{if(!$('soft').contains(e.target))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!K.hidden){set(false);B.focus()}});}
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText('Izaiah@reddmark.com');$('copy').textContent='Copied'}catch{$('copy').textContent='Select the address above to copy it'}};
 }
 </script>
