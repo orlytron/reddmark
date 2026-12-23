@@ -8,5 +8,5 @@
 - One typeface (Mona Sans), kept quiet.
 - Brand logos rather than names.
 - Videos play on the page.
-- Work section: "Millions of views", then two slow rolling rows kept separate: channels (name and subscribers in a pill) and brands (logos).
+- Work section: "Millions of views", then channels and brands as two separate groups, all visible at once with no slider. Channels are face and name first, with followers as a small tag on the picture.
 - No photo strips. His event photos and the pictures of him were cut because they weren't strong enough.

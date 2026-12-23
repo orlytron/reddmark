@@ -12,7 +12,7 @@ Website for Izaiah Rojas (reddmark.com). Plain HTML, no build step. `main` is th
 - Get approval for the video frames, channel images and brand logos.
 - Confirm the work behind the Walmart and Dodgers logos.
 - Replace screen-captured pictures with Izaiah's originals.
-- Update subscriber counts (taken December 22 and 23, 2026).
+- Update subscriber counts (last taken December 23, 2026).
 - Confirm the work for Codie Sanchez, Adobe and IMAGEANDFILM, and get a link or clip for each.
 - Chris Do's count is The Futur's channel. Unspeakable's count is the main channel; the videos are on Unspeakable Studios.
 - Confirm the bio dates: first camera in 2020, went professional two years later.

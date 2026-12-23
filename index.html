@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Izaiah Rojas, ReddMark</title>
-<meta name="claude:search" content="Portfolio website for a Los Angeles videographer, drone pilot and editor. The first screen is an editing timeline that plays by itself and loops forever, biggest names first, with filmed, edited and photo tracks. Drag or click a clip to jump. Below are slow rolling rows of channels and brand logos, a bio and contact. Also a filmmaker portfolio, shooter-editor reel, hire page.">
+<meta name="claude:search" content="Portfolio website for a Los Angeles videographer, drone pilot and editor. The first screen is an editing timeline that plays by itself and loops forever, biggest names first, with filmed, edited and photo tracks. Drag or click a clip to jump. Below are the channels and brands he has worked with, a bio and contact. Also a filmmaker portfolio, shooter-editor reel, hire page.">
 <meta name="description" content="Izaiah Rojas is a videographer, drone pilot and editor in Los Angeles. Credits include MrBeast, Airrack, Unspeakable, ArnieTex, Hyundai, iHeartRadio, VidCon and VidSummit.">
 <style>
 @font-face{font-family:Mona;src:url(fonts/mona.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
@@ -20,7 +20,7 @@ p{margin:0}a{color:inherit}img{display:block}button{font:inherit;color:inherit;c
 .logo{width:50px;height:32px;background:currentColor;-webkit-mask:url(img/logo.png) center/contain no-repeat;mask:url(img/logo.png) center/contain no-repeat;flex:none}
 #top{height:100svh;min-height:640px;max-height:1100px;display:flex;flex-direction:column;background:#0a1330;color:#fff}
 #view{position:relative;flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
-#view>img,#view>i{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--y,25%)}
+#view>img,#view>i{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--x,50%) var(--y,25%)}
 #view>i{background-size:cover;background-position:center;filter:blur(26px) brightness(.55);transform:scale(1.15)}
 #view>img.sm{inset:13% 0 auto auto;right:max(4vw,18px);width:min(46vw,640px);height:auto;aspect-ratio:16/9}
 #view::after{content:"";position:absolute;inset:0;background:linear-gradient(#0009,#0000 22%,#0000 40%,#0a1330c9 84%,#0a1330)}
@@ -32,8 +32,8 @@ header .sp{margin-left:auto}
 .say h1{font-size:clamp(24px,2.3vw,36px);line-height:1.12;letter-spacing:-.025em;font-weight:650}.say h1 span{display:block}
 .now{height:64px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end}
 .now .txt{font-size:clamp(20px,1.8vw,27px);line-height:1.12;font-weight:650;font-stretch:108%;letter-spacing:-.025em;text-align:right;text-wrap:balance}
-.pill{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#0a1330;border-radius:99px;padding:5px 18px 5px 5px;font-size:16px;line-height:1.2;font-weight:500;white-space:nowrap}
-.pill img{width:42px;height:42px;border-radius:50%;flex:none}.pill b{font-weight:700}
+.who{display:flex;align-items:center;gap:14px}.who img{width:58px;height:58px;border-radius:50%;flex:none}.who>span{text-align:right}
+.who b{display:block;font-size:clamp(20px,1.8vw,27px);line-height:1.12;font-weight:650;font-stretch:108%;letter-spacing:-.025em}.who small{display:block;font-size:14px;font-weight:500;margin-top:3px;line-height:1.2}
 #view iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3;background:#000}
 #view.on>header,#view.on>.say,#view.on::after,#view.on>#big{visibility:hidden}
 #view>#big{position:absolute;left:50%;bottom:24px;width:84px;height:84px;margin-left:-42px;border:0;border-radius:50%;background:#fff;color:#0a1330;display:grid;place-items:center;z-index:2;text-decoration:none;transition:transform .25s}
@@ -57,7 +57,7 @@ header .sp{margin-left:auto}
 .key span{align-self:center;color:var(--c)}
 .key::after{content:"";position:absolute;right:-10px;top:0;border:9px solid transparent;border-top:12px solid #fff}
 @media(max-width:760px){header{gap:16px}header .opt{display:none}
-.say{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:14px}.now{height:56px;order:-1;align-items:flex-start}.now .txt{font-size:22px;text-align:left}.say h1{font-size:24px}
+.say{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:14px}.now{height:56px;order:-1;align-items:flex-start}.now .txt{font-size:22px;text-align:left}.who{flex-direction:row-reverse}.who>span{text-align:left}.who img{width:50px;height:50px}.say h1{font-size:24px}
 #view>img.sm{width:auto;left:18px;right:18px;inset-block:74px auto;width:calc(100% - 36px)}
 .tl{--ph:92px}.key{font-size:13px;padding-left:10px}.bar a span{display:none}.bar p i{display:none}}
 </style>
@@ -70,22 +70,23 @@ header .sp{margin-left:auto}
 </section>
 
 <style>
-#work{background:#0f1c44;color:#fff;padding-block:clamp(52px,6vw,96px) clamp(56px,6.5vw,104px)}
-#work h2{font-size:clamp(38px,6vw,92px);margin-bottom:clamp(34px,4vw,60px)}
-#work h3{font-size:20px;letter-spacing:-.015em;margin-bottom:20px}#work .roll+.pad{margin-top:clamp(44px,5vw,76px)}
-.roll{display:flex;width:max-content;animation:roll var(--t,60s) linear infinite}.roll:hover{animation-play-state:paused}
-.roll ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;flex:none}
-.roll li{flex:none;padding-right:var(--gap)}.roll img{display:block;width:auto}
-#chan{--gap:16px;--t:70s}#chan .pill{font-size:clamp(18px,1.6vw,23px);padding:7px 26px 7px 7px;gap:14px}#chan .pill img{width:clamp(56px,5vw,72px);height:clamp(56px,5vw,72px)}
-#bran{--gap:clamp(52px,6.5vw,104px);--t:80s;animation-direction:reverse;height:92px}
-@keyframes roll{to{transform:translateX(calc(-100%/3))}}
-.window{overflow:hidden}
-@media(prefers-reduced-motion:reduce){.window{overflow-x:auto}.roll ul+ul{display:none}}
+#work{background:#0f1c44;color:#fff;padding-block:clamp(48px,5vw,80px) clamp(60px,7vw,112px)}#work .in{max-width:1500px;margin:auto}
+#work h2{font-size:clamp(38px,5.4vw,84px);margin-bottom:clamp(30px,3.4vw,52px)}
+#work h3{font-size:20px;letter-spacing:-.015em;margin-bottom:22px}
+.ch,.logos{list-style:none;margin:0;padding:0;display:grid}
+.ch{grid-template-columns:repeat(5,minmax(0,1fr));gap:34px 20px;text-align:center}
+.ch b{display:block;font-size:clamp(18px,1.75vw,26px);line-height:1.15;font-weight:650;font-stretch:108%;letter-spacing:-.025em;margin-top:18px}
+.ch div{position:relative;width:clamp(96px,10.5vw,156px);margin:auto}.ch img{width:100%;aspect-ratio:1;border-radius:50%}
+.ch small{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:#fff;color:#0a1330;border-radius:99px;font-size:13px;line-height:1;font-weight:650;padding:5px 9px}
+.logos{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(34px,4.2vw,64px) clamp(28px,6vw,96px);align-items:center;justify-items:center}
+.logos img{max-width:100%;width:auto;height:auto;max-height:var(--h)}.logos img[src$=svg]{height:var(--h)}
+#work h3+.logos{margin-top:34px}.ch+h3{margin-top:clamp(52px,5.5vw,88px)}
+@media(max-width:760px){.ch{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;text-align:left}.ch li{display:flex;align-items:center;gap:10px}.ch div{width:60px;margin:0;flex:none}.ch b{margin:0;font-size:16px}.ch small{font-size:12px;padding:4px 7px;bottom:-7px}
+.logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 34px}.logos img{max-height:calc(var(--h)*.8)}}
 </style>
-<section id="work"><div class="pad"><h2>Millions of views</h2><h3>Channels</h3></div>
-<div class="window"><div class="roll" id="chan" role="region" aria-label="Channels he has worked for, with subscribers"><ul><li><span class="pill"><img src="img/c0.webp" alt=""><b>MrBeast</b>532 million</span></li><li><span class="pill"><img src="img/c1.webp" alt=""><b>Airrack</b>19.8 million</span></li><li><span class="pill"><img src="img/c5.webp" alt=""><b>Unspeakable</b>20.2 million</span></li><li><span class="pill"><img src="img/c6.webp" alt=""><b>Chris Do</b>2.83 million</span></li><li><span class="pill"><img src="img/c4.webp" alt=""><b>ArnieTex</b>1.38 million</span></li><li><span class="pill"><img src="img/c7.webp" alt=""><b>Codie Sanchez</b>2.29 million</span></li><li><span class="pill"><img src="img/c2.webp" alt=""><b>Manuel Boza</b>1.04 million</span></li><li><span class="pill"><img src="img/c3.webp" alt=""><b>Jack Gordon</b>879 thousand</span></li></ul><ul aria-hidden="true"><li><span class="pill"><img src="img/c0.webp" alt=""><b>MrBeast</b>532 million</span></li><li><span class="pill"><img src="img/c1.webp" alt=""><b>Airrack</b>19.8 million</span></li><li><span class="pill"><img src="img/c5.webp" alt=""><b>Unspeakable</b>20.2 million</span></li><li><span class="pill"><img src="img/c6.webp" alt=""><b>Chris Do</b>2.83 million</span></li><li><span class="pill"><img src="img/c4.webp" alt=""><b>ArnieTex</b>1.38 million</span></li><li><span class="pill"><img src="img/c7.webp" alt=""><b>Codie Sanchez</b>2.29 million</span></li><li><span class="pill"><img src="img/c2.webp" alt=""><b>Manuel Boza</b>1.04 million</span></li><li><span class="pill"><img src="img/c3.webp" alt=""><b>Jack Gordon</b>879 thousand</span></li></ul><ul aria-hidden="true"><li><span class="pill"><img src="img/c0.webp" alt=""><b>MrBeast</b>532 million</span></li><li><span class="pill"><img src="img/c1.webp" alt=""><b>Airrack</b>19.8 million</span></li><li><span class="pill"><img src="img/c5.webp" alt=""><b>Unspeakable</b>20.2 million</span></li><li><span class="pill"><img src="img/c6.webp" alt=""><b>Chris Do</b>2.83 million</span></li><li><span class="pill"><img src="img/c4.webp" alt=""><b>ArnieTex</b>1.38 million</span></li><li><span class="pill"><img src="img/c7.webp" alt=""><b>Codie Sanchez</b>2.29 million</span></li><li><span class="pill"><img src="img/c2.webp" alt=""><b>Manuel Boza</b>1.04 million</span></li><li><span class="pill"><img src="img/c3.webp" alt=""><b>Jack Gordon</b>879 thousand</span></li></ul></div></div>
-<div class="pad" style="margin-top:clamp(44px,5vw,76px)"><h3>Brands</h3></div>
-<div class="window"><div class="roll" id="bran" role="region" aria-label="Brands he has worked with"><ul><li><img src="img/g-walmart.png" alt="Walmart" style="height:46px"></li><li><img src="img/g-adobe.svg" alt="Adobe" style="height:56px"></li><li><img src="img/g-dodgers.png" alt="Los Angeles Dodgers" style="height:92px"></li><li><img src="img/g-hyundai.png" alt="Hyundai" style="height:34px"></li><li><img src="img/g-imageandfilm.png" alt="IMAGEANDFILM" style="height:36px"></li><li><img src="img/g-iheart.png" alt="iHeartRadio" style="height:66px"></li><li><img src="img/g-vidcon.png" alt="VidCon" style="height:84px"></li><li><img src="img/g-vidsummit.png" alt="VidSummit" style="height:44px"></li></ul><ul aria-hidden="true"><li><img src="img/g-walmart.png" alt="Walmart" style="height:46px"></li><li><img src="img/g-adobe.svg" alt="Adobe" style="height:56px"></li><li><img src="img/g-dodgers.png" alt="Los Angeles Dodgers" style="height:92px"></li><li><img src="img/g-hyundai.png" alt="Hyundai" style="height:34px"></li><li><img src="img/g-imageandfilm.png" alt="IMAGEANDFILM" style="height:36px"></li><li><img src="img/g-iheart.png" alt="iHeartRadio" style="height:66px"></li><li><img src="img/g-vidcon.png" alt="VidCon" style="height:84px"></li><li><img src="img/g-vidsummit.png" alt="VidSummit" style="height:44px"></li></ul><ul aria-hidden="true"><li><img src="img/g-walmart.png" alt="Walmart" style="height:46px"></li><li><img src="img/g-adobe.svg" alt="Adobe" style="height:56px"></li><li><img src="img/g-dodgers.png" alt="Los Angeles Dodgers" style="height:92px"></li><li><img src="img/g-hyundai.png" alt="Hyundai" style="height:34px"></li><li><img src="img/g-imageandfilm.png" alt="IMAGEANDFILM" style="height:36px"></li><li><img src="img/g-iheart.png" alt="iHeartRadio" style="height:66px"></li><li><img src="img/g-vidcon.png" alt="VidCon" style="height:84px"></li><li><img src="img/g-vidsummit.png" alt="VidSummit" style="height:44px"></li></ul></div></div></section>
+<section id="work"><div class="pad"><div class="in"><h2>Millions of views</h2><h3>Channels</h3>
+<ul class="ch"><li><div><img src="img/c0.webp" alt=""><small aria-label="532M subscribers">532M</small></div><b>MrBeast</b></li><li><div><img src="img/c1.webp" alt=""><small aria-label="19.8M subscribers">19.8M</small></div><b>Airrack</b></li><li><div><img src="img/c5.webp" alt=""><small aria-label="20.2M subscribers">20.2M</small></div><b>Unspeakable</b></li><li><div><img src="img/c6.webp" alt=""><small aria-label="2.83M subscribers">2.83M</small></div><b>Chris Do</b></li><li><div><img src="img/c4.webp" alt=""><small aria-label="1.38M subscribers">1.38M</small></div><b>ArnieTex</b></li><li><div><img src="img/c8.webp" alt=""><small aria-label="5.18M subscribers">5.18M</small></div><b>Tyler Blanchard</b></li><li><div><img src="img/c7.webp" alt=""><small aria-label="2.29M subscribers">2.29M</small></div><b>Codie Sanchez</b></li><li><div><img src="img/c2.webp" alt=""><small aria-label="1.04M subscribers">1.04M</small></div><b>Manuel Boza</b></li><li><div><img src="img/c3.webp" alt=""><small aria-label="879K subscribers">879K</small></div><b>Jack Gordon</b></li><li><div><img src="img/c9.webp" alt=""><small aria-label="850K subscribers">850K</small></div><b>SupEfron</b></li></ul>
+<h3>Brands</h3><ul class="logos"><li><img src="img/g-walmart.png" alt="Walmart" style="--h:58px"></li><li><img src="img/g-adobe.svg" alt="Adobe" style="--h:76px"></li><li><img src="img/g-dodgers.png" alt="Los Angeles Dodgers" style="--h:116px"></li><li><img src="img/g-hyundai.png" alt="Hyundai" style="--h:42px"></li><li><img src="img/g-imageandfilm.png" alt="IMAGEANDFILM" style="--h:40px"></li><li><img src="img/g-iheart.png" alt="iHeartRadio" style="--h:82px"></li><li><img src="img/g-vidcon.png" alt="VidCon" style="--h:108px"></li><li><img src="img/g-vidsummit.png" alt="VidSummit" style="--h:56px"></li></ul></div></div></section>
 
 <style>
 #meet{background:#efc06a;padding-top:clamp(56px,7vw,100px)}
@@ -118,8 +119,8 @@ footer{background:#0a1330;color:#ccd6f2;border-top:1px solid #2b3b70;display:fle
 <script>
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const C={MrBeast:[0,'532 million'],Airrack:[1,'19.8 million'],Unspeakable:[5,'20.2 million'],'Chris Do':[6,'2.83 million'],'Codie Sanchez':[7,'2.29 million'],ArnieTex:[4,'1.38 million'],'Manuel Boza':[2,'1.04 million'],'Jack Gordon':[3,'879 thousand']};
-const pill=c=>`<span class="pill"><img src="img/c${C[c][0]}.webp" alt=""><b>${c}</b>${C[c][1]}</span>`;
+const C={MrBeast:[0,'532M'],Airrack:[1,'19.8M'],Unspeakable:[5,'20.2M'],'Tyler Blanchard':[8,'5.18M'],'Chris Do':[6,'2.83M'],'Codie Sanchez':[7,'2.29M'],ArnieTex:[4,'1.38M'],'Manuel Boza':[2,'1.04M'],'Jack Gordon':[3,'879K'],SupEfron:[9,'850K']};
+const who=c=>`<span class="who"><span><b>${c}</b><small>${C[c][1]} subscribers</small></span><img src="img/c${C[c][0]}.webp" alt=""></span>`;
 // The running order. Biggest names first, with the cooking videos threaded through as quick cuts. It loops forever.
 // To add a video, add a line where you want it. The last number before the end is how many seconds it holds the screen.
 // [title, short name for the clip, roles (F filmed, E edited, P photographed), whose channel, views (kept for reference, not shown), YouTube id, images, seconds, 1 if the credit still needs confirming]
@@ -133,6 +134,7 @@ const J=[
 ["How to make ELOTES","Elotes","E","ArnieTex","803K","L1nR336Amzk",["n8"],2],
 ["*SNEAKING* Onto The Set of Cobra Kai","*SNEAKING* Onto The Set of Cobra Kai","FE","Manuel Boza","4.5M","jZeEsVyjnrQ",["f3"],4.6],
 ["The Ultimate BIRRIA de Res Recipe Guide","Birria","E","ArnieTex","583K","GrHKQdRHNt8",["f9"],2.2,1],
+["Hitting My Friend With a Cinder Block","Hitting My Friend With a Cinder Block","E","Tyler Blanchard","31M","qqKwX3gBx_s",["n9"],3.6],
 ["VidSummit","VidSummit","P","","","",["l3","l4","l5"],5.4],
 ["The Most Misunderstood Cut of Beef “for” Fajitas!","Fajitas","E","ArnieTex","110K","KoeJyibreYU",["n6"],2,1],
 ["Drive Thru A.I. Robot Prank","Drive Thru A.I. Robot Prank","F","Airrack","16.1M","t-oLGxzHyWQ",["f2"],4.6],
@@ -142,14 +144,13 @@ const J=[
 ["Easy Sweet Heat Pickles Recipe","Pickles","E","ArnieTex","133K","PoWJcrvZjeE",["n2"],2,1],
 ["The FAMOUS RED MARINADE Recipe for POLLO ASADO","Pollo Asado","E","ArnieTex","124K","LPlOuCmSMOU",["n5"],2.1,1],
 ["Ages 1 - 100 Try Apple Vision Pro","Ages 1 - 100 Try Apple Vision Pro","F","Jack Gordon","3.3M","VME4T0sFlV4",["f4"],4.4],
-["Hitting My Friend With a Cinder Block","Cinder Block","E","","","",["v10"],2.4],
 ["Two Recipes for BBQ PORK STEAKS","Pork Steaks","E","ArnieTex","128K","iASC79N_kIQ",["n4"],2,1],
 ["VidCon","VidCon","P","","","",["vc"],3.8],
-["Giant Gameboard in an ABANDONED TOY FACTORY","Giant Gameboard, Toy Factory","E","Unspeakable","923K","5ZXpbRAxn8o",["v2"],3.2],
+["Giant Gameboard in an ABANDONED TOY FACTORY","Giant Gameboard, Toy Factory","E","Unspeakable","923K","5ZXpbRAxn8o",["f10"],3.2],
 ["SLOW COOKER CHILI","Texas Chili","E","ArnieTex","85K","yIc3CWnQxTE",["n7"],2,1],
 ["I Stopped Crime as a Real Life Superhero","I Stopped Crime as a Real Life Superhero","FE","Manuel Boza","1M","hpB5cyBXVpM",["f7"],4.4],
 ["The Easiest CARNE CON PAPAS Recipe","Carne con Papas","E","ArnieTex","132K","emlgb7HVu8U",["n3"],2,1],
-["Penalties But The Balls Get More Painful","Painful Penalties","E","","","",["v11"],2.4]];
+["Penalties But the Balls Get More Painful","Painful Penalties","E","SupEfron","707K","9cQrZGwVcuE",["n10"],2.8]];
 const PX=46,col={F:'#86bdff',E:'#f3c463',P:'#ff8455',FE:'linear-gradient(#86bdff 55%,#f3c463 55%)'},did={F:'Videographer',E:'Editor',P:'Photographer',FE:'Videographer and editor'},soft=/^v\d/;
 // Lanes: 0 filmed, 1 and 2 edited, 3 photos. A clip runs on past the next cut until its own lane is needed again.
 const Y=[[31,46],[80,38],[121,38],[162,46]],S=[];let W=0;J.forEach(j=>{S.push(W);W+=Math.round(j[7]*PX)});
@@ -162,13 +163,13 @@ const copies=[-1,0,1];if(W<3900)copies.push(2);
 $('rows').innerHTML=copies.map(c=>H.replace(/left:(\d+)px/g,(_,x)=>`left:${+x+c*W}px`).replace(/<button/g,`<button data-c="${c}"${c?' tabindex="-1" aria-hidden="true"':''}`)).join('');
 const T=$('track'),R=$('rows'),V=$('view'),clips=[...R.querySelectorAll('[data-i]')];
 let cur=-1,frame=0,playing=false,pos=0,last=0,vis=true,held=false,glide=null,vel=0,wake=0;
-const Yp={l1:'14%',l2:'8%',l3:'6%',l4:'10%',l5:'2%',l0:'20%',f7:'10%',f1:'8%',f4:'30%',f8:'12%',f9:'4%',n0:'0%',n1:'0%',n2:'6%',n3:'8%',n4:'50%',n5:'0%',n6:'0%',n7:'4%',n8:'50%'};
-let want='';const pic=(n,alt)=>{want=n;const m=new Image();m.src=`img/${n}.webp`;m.alt=alt;const s=soft.test(n);m.className=s?'sm':'';m.style.setProperty('--y',Yp[n]||'25%');
+const Yp={l1:'14%',l2:'8%',l3:'6%',l4:'10%',l5:'2%',l0:'20%',f7:'10%',f1:'8%',f4:'30%',f8:'12%',f9:'4%',n0:'0%',n1:'0%',n2:'6%',n3:'8%',n4:'50%',n5:'0%',n6:'0%',n7:'4%',n8:'50%',n9:'12%',n10:'15%',f10:'4%'};
+let want='';const pic=(n,alt)=>{want=n;const m=new Image();m.src=`img/${n}.webp`;m.alt=alt;const s=soft.test(n);m.className=s?'sm':'';m.style.setProperty('--y',Yp[n]||'25%');if(n==='n9')m.style.setProperty('--x','22%');
 const put=()=>{if(want!==n)return;V.querySelectorAll(':scope>img,:scope>i').forEach(e=>e.remove());V.prepend(m);if(s){const b=document.createElement('i');b.style.backgroundImage=`url(img/${n}k.webp)`;V.prepend(b)}};m.decode().then(put,put)};
 const mark=f=>clips.forEach(b=>b.setAttribute('aria-pressed',f(b)));
 const links=id=>['watch','big'].forEach(k=>{$(k).hidden=!id;$(k).href=id?'https://www.youtube.com/watch?v='+id:'#'});
 const show=i=>{if(i===cur)return;cur=i;frame=0;const [t,,r,c,,id,im,,tbc]=J[i];mark(b=>+b.dataset.i===i);pic(im[0],t);
-$('now').innerHTML=c?pill(c):`<b class="txt">${t}</b>`;
+$('now').innerHTML=c?who(c):`<b class="txt">${t}</b>`;
 $('line').innerHTML=`<b>${did[r]}${tbc?', credit to confirm':''}</b> &nbsp;${t}`;links(id);
 for(let k=1;k<5;k++)J[(i+k)%J.length][6].forEach(n=>{new Image().src=`img/${n}.webp`});if(open)id?embed():shut()};
 // Plays in the top screen on the real site. The Claude preview blocks outside players, so there the links open YouTube.
