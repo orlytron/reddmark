@@ -38,7 +38,9 @@ header .sp{margin-left:auto}
 #view.on>header,#view.on>.say,#view.on::after,#view.on>#big{visibility:hidden}
 #view>#big{position:absolute;right:var(--p);top:var(--t);height:var(--h);aspect-ratio:16/9;border-radius:14px;overflow:hidden;z-index:3}
 #pg{position:absolute;left:0;bottom:0;height:5px;width:100%;background:#ff0033;transform:scaleX(0);transform-origin:0 0}
-#big svg{position:absolute;left:14px;bottom:14px;width:52px;height:52px;padding:15px 13px 15px 17px;border-radius:50%;background:#fff;fill:#0a1330;transition:transform .2s}#vw{position:absolute;right:14px;bottom:14px;background:#000c;color:#fff;border-radius:7px;padding:6px 10px;font-size:16px;line-height:1.15;font-weight:600}#vw:empty{display:none}#big:hover svg{transform:scale(1.12)}#view>#big[hidden]{display:none}
+#big svg{position:absolute;left:14px;bottom:14px;width:52px;height:52px;padding:15px 13px 15px 17px;border-radius:50%;background:#fff;fill:#0a1330;transition:transform .2s}#vw{position:absolute;right:20px;bottom:26px;background:#fff;color:#0f0f0f;border-radius:20px;padding:10px 17px;font-size:17px;line-height:1.15;font-weight:500;box-shadow:0 6px 22px #0005;transform-origin:85% 120%;animation:pop .34s cubic-bezier(.2,1.3,.4,1)}#vw b{font-weight:750}#vw:empty{display:none}
+#vw::after{content:"";position:absolute;right:20px;top:calc(100% - 1px);width:18px;height:12px;background:#fff;clip-path:path("M0 0H18C17 5 17 9 18 12C10 11 3 7 0 0Z")}
+@keyframes pop{from{transform:scale(.6);opacity:0}}#big:hover svg{transform:scale(1.12)}#view>#big[hidden]{display:none}
 @media(max-width:760px){#view{--p:0px;--h:min(100cqw*.5625,100cqh - 160px);--t:calc(66px + (100cqh - 160px - var(--h))/2)}#view>img{right:calc((100cqw - var(--h)*16/9)/2);border-radius:0}#view>#big{right:calc((100cqw - var(--h)*16/9)/2);border-radius:0}#big svg{left:18px;bottom:10px;width:44px;height:44px;padding:12px 10px 12px 14px}}
 .bar{display:flex;align-items:center;gap:16px;padding-block:8px;font-size:15px;min-height:56px}
 .bar p{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}.bar p b{font-weight:650}
@@ -64,7 +66,7 @@ header .sp{margin-left:auto}
 #soft ul{position:absolute;left:max(calc(4vw - 14px),8px);bottom:calc(100% - 2px);z-index:4;list-style:none;margin:0;padding:8px 14px;background:#b8a6ff;color:#0a1330;border-radius:6px;font-size:15px;font-weight:600;line-height:30px;white-space:nowrap}
 .key::after{content:"";position:absolute;right:-10px;top:0;border:9px solid transparent;border-top:12px solid #fff}
 @media(max-width:760px){#soft summary{padding-left:10px;font-size:13px}#soft ul{left:4px}header{gap:16px}header .opt{display:none}
-.say{padding-bottom:22px}.now{height:56px}.now .txt{font-size:22px;max-width:none}.now .tt{display:none}#vw{font-size:14px;padding:5px 8px;bottom:12px;right:12px}.who img{width:50px;height:50px}
+.say{padding-bottom:22px}.now{height:56px}.now .txt{font-size:22px;max-width:none}.now .tt{display:none}#vw{font-size:14px;padding:7px 12px;bottom:20px;right:14px}.who img{width:50px;height:50px}
 .tl{--ph:92px}.key{font-size:13px;padding-left:10px}.bar a span{display:none}.bar p i{display:none}}
 </style>
 <section id="top">
@@ -127,14 +129,14 @@ const C={MrBeast:[0,'532M'],Airrack:[1,'19.8M'],Unspeakable:[5,'20.2M'],'Tyler B
 const who=c=>`<span class="who"><span><b>${c}</b><small>${C[c][1]} subscribers</small></span><img src="img/c${C[c][0]}.webp" alt=""></span>`;
 // The running order. Biggest names first, with the cooking videos threaded through as quick cuts. It loops forever.
 // To add a video, add a line where you want it. The last number before the end is how many seconds it holds the screen.
-// [title, short name for the clip, roles (F filmed, E edited, P photographed, FE and FP for both), whose channel, views (kept for reference, not shown), YouTube id, images, seconds, 1 if the credit still needs confirming]
+// [title, short name for the clip, roles (F filmed, E edited, P photographed, FE and FP for both), whose channel, views (kept for reference, not shown), YouTube id, images, seconds]
 const J=[
 ["2,000 People Fight for $5,000,000","2,000 People Fight for $5,000,000","F","MrBeast","218M","gs8qfL9PNac",["t0"],6.5],
 ["Chris Do and Dan Martell","Chris Do and Dan Martell","FP","Chris Do","","wNJbfr-xSkY",["t1"],4.5],
 ["SECRET RED MARINADE Recipe","Red Marinade","E","ArnieTex","1.3M","eUfZBIMeNNk",["t2"],2.4],
 ["SLOW COOKER CARNITAS","Carnitas","E","ArnieTex","714K","UP8yy3HW8zw",["t3"],2],
 ["I Gave Scammers Instant Karma","I Gave Scammers Instant Karma","F","Airrack","18.6M","nh7ODfOcmLA",["t4"],4.8],
-["Unbreakable Cube VS World's Biggest Trampoline!","Cube vs World's Biggest Trampoline","E","Unspeakable","3.8M","n3qfLCu0TP0",["t5"],3.8,1],
+["Unbreakable Cube VS World's Biggest Trampoline!","Cube vs World's Biggest Trampoline","E","Unspeakable","3.8M","n3qfLCu0TP0",["t5"],3.8],
 ["How to make ELOTES","Elotes","E","ArnieTex","803K","L1nR336Amzk",["t6"],2],
 ["*SNEAKING* Onto The Set of Cobra Kai","*SNEAKING* Onto The Set of Cobra Kai","FE","Manuel Boza","4.5M","jZeEsVyjnrQ",["t7"],4.6],
 ["The Ultimate BIRRIA de Res Recipe Guide","Birria","E","ArnieTex","583K","GrHKQdRHNt8",["t8"],2.2],
@@ -171,9 +173,9 @@ let want='';const pic=(n,alt)=>{want=n;const m=new Image();m.src=`img/${n}.webp`
 const put=()=>{if(want!==n)return;V.querySelectorAll(':scope>img,:scope>i').forEach(e=>e.remove());const b=document.createElement('i');b.style.backgroundImage=`url(img/${n}k.webp)`;V.prepend(b,m)};m.decode().then(put,put)};
 const mark=f=>clips.forEach(b=>b.setAttribute('aria-pressed',f(b)));
 const links=id=>['watch','big'].forEach(k=>{$(k).hidden=!id;$(k).href=id?'https://www.youtube.com/watch?v='+id:'#'});
-const show=i=>{if(i===cur)return;cur=i;frame=0;const [t,,r,c,big,id,im,,tbc]=J[i];mark(b=>+b.dataset.i===i);pic(im[0],t);
+const show=i=>{if(i===cur)return;cur=i;frame=0;const [t,,r,c,big,id,im]=J[i];mark(b=>+b.dataset.i===i);pic(im[0],t);
 $('now').innerHTML=`<b class="txt${c?' tt':''}">${t}</b>`+(c?who(c):'');
-$('line').innerHTML=`<b>${did[r]}${tbc?', credit to confirm':''}</b><span class="bt"> &nbsp;${t}</span>`;links(id);$('vw').textContent=big?big+' views':'';
+$('line').innerHTML=`<b>${did[r]}</b><span class="bt"> &nbsp;${t}</span>`;links(id);$('vw').replaceWith(Object.assign($('vw').cloneNode(),{innerHTML:big?`<b>${big}</b> views`:''}));
 for(let k=1;k<5;k++)J[(i+k)%J.length][6].forEach(n=>{new Image().src=`img/${n}.webp`});if(open)id?embed():shut()};
 // Plays in the top screen on the real site. The Claude preview blocks outside players, so there the links open YouTube.
 let open=false;const can=!/claude/i.test(location.hostname);

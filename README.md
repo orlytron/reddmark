@@ -8,7 +8,6 @@ Website for Izaiah Rojas (reddmark.com). Plain HTML, no build step. `main` is th
 
 ## Before launch
 - Chris Do episode: Orly says Izaiah filmed it. The YouTube description credits only @rodrigotasca and @Tascastudios for camera and editing, so confirm he is fine being listed.
-- Confirm every credit marked "credit to confirm" (Unspeakable trampoline), then remove the last `1` on that line.
 - Get approval for the video frames, channel images and brand logos.
 - Confirm the work behind the Walmart and Dodgers logos.
 - Replace screen-captured pictures with Izaiah's originals.
