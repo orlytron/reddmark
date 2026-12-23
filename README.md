@@ -8,6 +8,7 @@ Website for Izaiah Rojas (reddmark.com). Plain HTML, no build step. `main` is th
 
 ## Before launch
 - Izaiah has worked with every brand and channel shown. He shot for Codie Sanchez.
+- Get a high-quality copy of his Instagram profile picture for `img/me-face.webp` (square, at least 800 px).
 - Replace screen-captured pictures with Izaiah's originals.
 - Update subscriber counts (last taken December 23, 2026).
 - Chris Do's count is The Futur's channel. Unspeakable's count is the main channel; the videos are on Unspeakable Studios.
