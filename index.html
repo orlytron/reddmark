@@ -75,7 +75,7 @@ header .sp{margin-left:auto}
 <div class="tl"><div id="track" tabindex="0" role="region" aria-label="Timeline of his work. Use the arrow keys to move between videos."><div id="rows"></div></div>
 <button id="play"><svg viewBox="0 0 18 18" aria-hidden="true"><path/></svg><span></span></button>
 <div id="soft"><button id="skb" aria-expanded="false" aria-controls="sk">Skills<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 12h12L9 4Z"/></svg></button><ul id="sk" hidden><li><button aria-expanded="false">Camera work<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3v12l8-6Z"/></svg></button><ul><li>Canon systems</li><li>Sony systems</li><li>DJI systems</li></ul></li><li><button aria-expanded="false">Editing<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3v12l8-6Z"/></svg></button><ul><li>Premiere Pro</li><li>Final Cut Pro</li><li>CapCut</li></ul></li><li><button aria-expanded="false">Software<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3v12l8-6Z"/></svg></button><ul><li>After Effects</li><li>Photoshop</li><li>Lightroom</li><li>Audition</li><li>Excalibur</li><li>Watchtower</li></ul></li></ul></div>
-<div class="key" aria-hidden="true"><span></span><span style="--c:#ffffff">Filmed</span><span style="--c:#bdbdbd">Edited</span><span style="--c:#8c8c8c">Photos</span></div></div>
+<div class="key" aria-hidden="true"><span></span><span style="--c:#86bdff">Filmed</span><span style="--c:#f3c463">Edited</span><span style="--c:#ff8455">Photos</span></div></div>
 </section>
 
 <style>
@@ -164,7 +164,7 @@ const J=[
 ["I Stopped Crime as a Real Life Superhero","I Stopped Crime as a Real Life Superhero","FE","Manuel Boza","1M","hpB5cyBXVpM",["t19"],4.4],
 ["The Easiest Carne con Papas Recipe","Carne con Papas","E","ArnieTex","132K","emlgb7HVu8U",["t20"],2],
 ["Penalties But the Balls Get More Painful","Painful Penalties","E","SupEfron","707K","9cQrZGwVcuE",["n10"],2.8]];
-const PX=46,col={F:'#ffffff',E:'#bdbdbd',P:'#8c8c8c',FP:'#ffffff',FE:'linear-gradient(#ffffff 55%,#bdbdbd 55%)'};
+const PX=46,col={F:'#86bdff',E:'#f3c463',P:'#ff8455',FP:'#86bdff',FE:'linear-gradient(#86bdff 55%,#f3c463 55%)'};
 // Lanes: 0 filmed, 1 and 2 edited, 3 photos. A clip runs on past the next cut until its own lane is needed again.
 const Y=[[31,46],[80,38],[121,38],[162,46]],S=[];let W=0;J.forEach(j=>{S.push(W);W+=Math.round(j[7]*PX)});
 const lanes=[[],[],[],[]];J.forEach((j,i)=>{const r=j[2];if(r==='F'||r==='FP')lanes[0].push(i);else if(r==='P')lanes[3].push(i);else if(r==='FE'){lanes[0].push(i);lanes[1].push(i)}else{const e=l=>lanes[l].at(-1)??-1;lanes[e(2)<=e(1)?2:1].push(i)}});
