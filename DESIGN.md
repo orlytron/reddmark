@@ -1,6 +1,6 @@
 # Design decisions
 
-- First screen: an editing timeline that plays by itself, biggest names first, looping forever. No dates. Each thumbnail carries a small pill with its views, and the title sits in the space to its left. Big names get long clips, cooking videos are quick cuts between them.
+- First screen: an editing timeline that plays by itself, biggest names first, looping forever. No dates. Each thumbnail carries a small pill with its views, and beside it a title card the same height: title at the top, channel at the bottom. Titles use normal capitals. Big names get long clips, cooking videos are quick cuts between them.
 - No headline on the first screen. The work speaks for itself.
 - The reader is a personality who hosts a show, or a company that produces one. Frame the people as main characters.
 - Each video shows its own YouTube thumbnail, whole and uncropped, over a blurred copy of itself. The two shorts use a clean frame because their thumbnails have gray bars.
