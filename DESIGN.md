@@ -3,7 +3,7 @@
 - First screen: an editing timeline that plays by itself, biggest names first, looping forever. No dates and no view counts. Big names get long clips, cooking videos are quick cuts between them.
 - No headline on the first screen. The work speaks for itself.
 - The reader is a personality who hosts a show, or a company that produces one. Frame the people as main characters.
-- Real frames only. No illustration, no cut-outs, no crowd shots or photo spread as the opening.
+- Each video shows its own YouTube thumbnail, whole and uncropped, over a blurred copy of itself. The two shorts use a clean frame because their thumbnails have gray bars.
 - Not black, white and red. Colors come from the pictures: arena blue, desert gold, cone orange.
 - One typeface (Mona Sans), kept quiet.
 - Brand logos rather than names.

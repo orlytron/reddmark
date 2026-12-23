@@ -20,25 +20,25 @@ p{margin:0}a{color:inherit}img{display:block}button{font:inherit;color:inherit;c
 .logo{width:50px;height:32px;background:currentColor;-webkit-mask:url(img/logo.png) center/contain no-repeat;mask:url(img/logo.png) center/contain no-repeat;flex:none}
 #top{height:100svh;min-height:640px;max-height:1100px;display:flex;flex-direction:column;background:#0a1330;color:#fff}
 #view{position:relative;flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
-#view>img,#view>i{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--x,50%) var(--y,25%)}
-#view>i{background-size:cover;background-position:center;filter:blur(26px) brightness(.55);transform:scale(1.15)}
-#view>img.sm{inset:13% 0 auto auto;right:max(4vw,18px);width:min(46vw,640px);height:auto;aspect-ratio:16/9}
-#view::after{content:"";position:absolute;inset:0;background:linear-gradient(#0009,#0000 22%,#0000 40%,#0a1330c9 84%,#0a1330)}
-#view>*{z-index:0}#view>header,#view>.say{z-index:2;position:relative}
+#view{container-type:size;--p:max(4vw,18px);--h:min(100cqh - 84px,(100cqw - 2*var(--p) - 330px)*.5625);--t:calc(66px + (100cqh - 84px - var(--h))/2)}
+#view>i{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(30px) brightness(.42) saturate(1.2);transform:scale(1.2)}
+#view>img{position:absolute;right:var(--p);top:var(--t);height:var(--h);aspect-ratio:16/9;object-fit:cover;object-position:50% 25%;border-radius:6px;z-index:2}
+#view::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a133000 60%,#0a1330);z-index:1}
+#view>header,#view>.say{z-index:3;position:relative}
 header{display:flex;align-items:center;gap:24px;padding-block:14px}
 header a{text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:14px}header a:hover{text-decoration:underline;text-underline-offset:5px}
 header .sp{margin-left:auto}
 .say{margin-top:auto;padding-bottom:18px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .now{height:64px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
-.now .txt{font-size:clamp(20px,1.8vw,27px);line-height:1.12;font-weight:650;font-stretch:108%;letter-spacing:-.025em;max-width:15em;text-wrap:balance}
+.now .txt{font-size:clamp(20px,1.8vw,27px);line-height:1.12;font-weight:650;font-stretch:108%;letter-spacing:-.025em;max-width:11em;text-wrap:balance}
 .who{display:flex;flex-direction:row-reverse;align-items:center;gap:14px}.who img{width:58px;height:58px;border-radius:50%;flex:none}
 .who b{display:block;font-size:clamp(20px,1.8vw,27px);line-height:1.12;font-weight:650;font-stretch:108%;letter-spacing:-.025em}.who small{display:block;font-size:14px;font-weight:500;margin-top:3px;line-height:1.2}
-#view iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3;background:#000}
+#view iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:4;background:#000}
 #view.on>header,#view.on>.say,#view.on::after,#view.on>#big{visibility:hidden}
-#view>#big{position:absolute;left:50%;bottom:24px;width:84px;height:84px;margin-left:-42px;border:0;border-radius:50%;background:#fff;color:#0a1330;display:grid;place-items:center;z-index:2;text-decoration:none;transition:transform .25s}
-#big svg{width:32px;height:32px;fill:currentColor;margin-left:5px}#big:hover{transform:scale(1.09)}#view>#big[hidden]{display:none}
-@media(max-width:760px){#view>#big{left:auto;right:18px;bottom:24px;margin:0;width:64px;height:64px}#big svg{width:24px;height:24px}}
+#view>#big{position:absolute;right:var(--p);top:var(--t);height:var(--h);aspect-ratio:16/9;border-radius:6px;z-index:3}
+#big svg{position:absolute;left:14px;bottom:14px;width:52px;height:52px;padding:15px 13px 15px 17px;border-radius:50%;background:#fff;fill:#0a1330;transition:transform .2s}#big:hover svg{transform:scale(1.12)}#view>#big[hidden]{display:none}
+@media(max-width:760px){#view{--p:0px;--h:min(100cqw*.5625,100cqh - 160px);--t:calc(66px + (100cqh - 160px - var(--h))/2)}#view>img{right:calc((100cqw - var(--h)*16/9)/2);border-radius:0}#view>#big{right:calc((100cqw - var(--h)*16/9)/2);border-radius:0}#big svg{left:18px;bottom:10px;width:44px;height:44px;padding:12px 10px 12px 14px}}
 .bar{display:flex;align-items:center;gap:16px;padding-block:8px;font-size:15px;min-height:56px}
 .bar p{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}.bar p b{font-weight:650}
 .bar button,.bar a{flex:none;height:44px;display:inline-flex;align-items:center;justify-content:center;font-weight:650;border-radius:4px;text-decoration:none}
@@ -62,8 +62,7 @@ header .sp{margin-left:auto}
 #soft ul{position:absolute;left:max(calc(4vw - 14px),8px);bottom:calc(100% - 2px);z-index:4;list-style:none;margin:0;padding:8px 14px;background:#b8a6ff;color:#0a1330;border-radius:6px;font-size:15px;font-weight:600;line-height:30px;white-space:nowrap}
 .key::after{content:"";position:absolute;right:-10px;top:0;border:9px solid transparent;border-top:12px solid #fff}
 @media(max-width:760px){#soft summary{padding-left:10px;font-size:13px}#soft ul{left:4px}header{gap:16px}header .opt{display:none}
-.say{padding-bottom:22px}.now{height:56px}.now .txt{font-size:22px;padding-right:80px}.who img{width:50px;height:50px}
-#view>img.sm{width:auto;left:18px;right:18px;inset-block:74px auto;width:calc(100% - 36px)}
+.say{padding-bottom:22px}.now{height:56px}.now .txt{font-size:22px}.who img{width:50px;height:50px}
 .tl{--ph:92px}.key{font-size:13px;padding-left:10px}.bar a span{display:none}.bar p i{display:none}}
 </style>
 <section id="top">
@@ -128,33 +127,33 @@ const who=c=>`<span class="who"><span><b>${c}</b><small>${C[c][1]} subscribers</
 // To add a video, add a line where you want it. The last number before the end is how many seconds it holds the screen.
 // [title, short name for the clip, roles (F filmed, E edited, P photographed, FE and FP for both), whose channel, views (kept for reference, not shown), YouTube id, images, seconds, 1 if the credit still needs confirming]
 const J=[
-["2,000 People Fight for $5,000,000","2,000 People Fight for $5,000,000","F","MrBeast","218M","gs8qfL9PNac",["l1"],6.5],
-["Chris Do and Dan Martell","Chris Do and Dan Martell","FP","Chris Do","","wNJbfr-xSkY",["l0"],4.5],
-["SECRET RED MARINADE Recipe","Red Marinade","E","ArnieTex","1.3M","eUfZBIMeNNk",["l2"],2.4],
-["SLOW COOKER CARNITAS","Carnitas","E","ArnieTex","714K","UP8yy3HW8zw",["n0"],2,1],
-["I Gave Scammers Instant Karma","I Gave Scammers Instant Karma","F","Airrack","18.6M","nh7ODfOcmLA",["f1"],4.8],
-["Unbreakable Cube VS World's Biggest Trampoline!","Cube vs World's Biggest Trampoline","E","Unspeakable","3.8M","n3qfLCu0TP0",["f8"],3.8,1],
-["How to make ELOTES","Elotes","E","ArnieTex","803K","L1nR336Amzk",["n8"],2],
-["*SNEAKING* Onto The Set of Cobra Kai","*SNEAKING* Onto The Set of Cobra Kai","FE","Manuel Boza","4.5M","jZeEsVyjnrQ",["f3"],4.6],
-["The Ultimate BIRRIA de Res Recipe Guide","Birria","E","ArnieTex","583K","GrHKQdRHNt8",["f9"],2.2,1],
+["2,000 People Fight for $5,000,000","2,000 People Fight for $5,000,000","F","MrBeast","218M","gs8qfL9PNac",["t0"],6.5],
+["Chris Do and Dan Martell","Chris Do and Dan Martell","FP","Chris Do","","wNJbfr-xSkY",["t1"],4.5],
+["SECRET RED MARINADE Recipe","Red Marinade","E","ArnieTex","1.3M","eUfZBIMeNNk",["t2"],2.4],
+["SLOW COOKER CARNITAS","Carnitas","E","ArnieTex","714K","UP8yy3HW8zw",["t3"],2,1],
+["I Gave Scammers Instant Karma","I Gave Scammers Instant Karma","F","Airrack","18.6M","nh7ODfOcmLA",["t4"],4.8],
+["Unbreakable Cube VS World's Biggest Trampoline!","Cube vs World's Biggest Trampoline","E","Unspeakable","3.8M","n3qfLCu0TP0",["t5"],3.8,1],
+["How to make ELOTES","Elotes","E","ArnieTex","803K","L1nR336Amzk",["t6"],2],
+["*SNEAKING* Onto The Set of Cobra Kai","*SNEAKING* Onto The Set of Cobra Kai","FE","Manuel Boza","4.5M","jZeEsVyjnrQ",["t7"],4.6],
+["The Ultimate BIRRIA de Res Recipe Guide","Birria","E","ArnieTex","583K","GrHKQdRHNt8",["t8"],2.2,1],
 ["Hitting My Friend With a Cinder Block","Hitting My Friend With a Cinder Block","E","Tyler Blanchard","31M","qqKwX3gBx_s",["n9"],3.6],
 ["VidSummit","VidSummit","P","","","",["l3","l4","l5"],5.4],
-["The Most Misunderstood Cut of Beef “for” Fajitas!","Fajitas","E","ArnieTex","110K","KoeJyibreYU",["n6"],2,1],
-["Drive Thru A.I. Robot Prank","Drive Thru A.I. Robot Prank","F","Airrack","16.1M","t-oLGxzHyWQ",["f2"],4.6],
-["SLOW COOKER CALDO DE RES","Caldo de Res","E","ArnieTex","205K","bbwBMgt_lhk",["n1"],2.1,1],
-["Unbreakable Cube vs LAMBO","Cube vs LAMBO","E","Unspeakable","1.1M","FJG6Y-v_XJY",["f6"],3.4],
+["The Most Misunderstood Cut of Beef “for” Fajitas!","Fajitas","E","ArnieTex","110K","KoeJyibreYU",["t9"],2,1],
+["Drive Thru A.I. Robot Prank","Drive Thru A.I. Robot Prank","F","Airrack","16.1M","t-oLGxzHyWQ",["t10"],4.6],
+["SLOW COOKER CALDO DE RES","Caldo de Res","E","ArnieTex","205K","bbwBMgt_lhk",["t11"],2.1,1],
+["Unbreakable Cube vs LAMBO","Cube vs LAMBO","E","Unspeakable","1.1M","FJG6Y-v_XJY",["t12"],3.4],
 ["iHeartRadio x Hyundai","iHeartRadio x Hyundai","P","","","",["hy"],3.8],
-["Easy Sweet Heat Pickles Recipe","Pickles","E","ArnieTex","133K","PoWJcrvZjeE",["n2"],2,1],
-["The FAMOUS RED MARINADE Recipe for POLLO ASADO","Pollo Asado","E","ArnieTex","124K","LPlOuCmSMOU",["n5"],2.1,1],
-["Ages 1 - 100 Try Apple Vision Pro","Ages 1 - 100 Try Apple Vision Pro","F","Jack Gordon","3.3M","VME4T0sFlV4",["f4"],4.4],
-["Two Recipes for BBQ PORK STEAKS","Pork Steaks","E","ArnieTex","128K","iASC79N_kIQ",["n4"],2,1],
+["Easy Sweet Heat Pickles Recipe","Pickles","E","ArnieTex","133K","PoWJcrvZjeE",["t13"],2,1],
+["The FAMOUS RED MARINADE Recipe for POLLO ASADO","Pollo Asado","E","ArnieTex","124K","LPlOuCmSMOU",["t14"],2.1,1],
+["Ages 1 - 100 Try Apple Vision Pro","Ages 1 - 100 Try Apple Vision Pro","F","Jack Gordon","3.3M","VME4T0sFlV4",["t15"],4.4],
+["Two Recipes for BBQ PORK STEAKS","Pork Steaks","E","ArnieTex","128K","iASC79N_kIQ",["t16"],2,1],
 ["VidCon","VidCon","P","","","",["vc"],3.8],
-["Giant Gameboard in an ABANDONED TOY FACTORY","Giant Gameboard, Toy Factory","E","Unspeakable","923K","5ZXpbRAxn8o",["f10"],3.2],
-["SLOW COOKER CHILI","Texas Chili","E","ArnieTex","85K","yIc3CWnQxTE",["n7"],2,1],
-["I Stopped Crime as a Real Life Superhero","I Stopped Crime as a Real Life Superhero","FE","Manuel Boza","1M","hpB5cyBXVpM",["f7"],4.4],
-["The Easiest CARNE CON PAPAS Recipe","Carne con Papas","E","ArnieTex","132K","emlgb7HVu8U",["n3"],2,1],
+["Giant Gameboard in an ABANDONED TOY FACTORY","Giant Gameboard, Toy Factory","E","Unspeakable","923K","5ZXpbRAxn8o",["t17"],3.2],
+["SLOW COOKER CHILI","Texas Chili","E","ArnieTex","85K","yIc3CWnQxTE",["t18"],2,1],
+["I Stopped Crime as a Real Life Superhero","I Stopped Crime as a Real Life Superhero","FE","Manuel Boza","1M","hpB5cyBXVpM",["t19"],4.4],
+["The Easiest CARNE CON PAPAS Recipe","Carne con Papas","E","ArnieTex","132K","emlgb7HVu8U",["t20"],2,1],
 ["Penalties But the Balls Get More Painful","Painful Penalties","E","SupEfron","707K","9cQrZGwVcuE",["n10"],2.8]];
-const PX=46,col={F:'#86bdff',E:'#f3c463',P:'#ff8455',FP:'#86bdff',FE:'linear-gradient(#86bdff 55%,#f3c463 55%)'},did={F:'Videographer',E:'Editor',P:'Photographer',FP:'Videographer and photographer',FE:'Videographer and editor'},soft=/^v\d/;
+const PX=46,col={F:'#86bdff',E:'#f3c463',P:'#ff8455',FP:'#86bdff',FE:'linear-gradient(#86bdff 55%,#f3c463 55%)'},did={F:'Videographer',E:'Editor',P:'Photographer',FP:'Videographer and photographer',FE:'Videographer and editor'};
 // Lanes: 0 filmed, 1 and 2 edited, 3 photos. A clip runs on past the next cut until its own lane is needed again.
 const Y=[[31,46],[80,38],[121,38],[162,46]],S=[];let W=0;J.forEach(j=>{S.push(W);W+=Math.round(j[7]*PX)});
 const lanes=[[],[],[],[]];J.forEach((j,i)=>{const r=j[2];if(r==='F'||r==='FP')lanes[0].push(i);else if(r==='P')lanes[3].push(i);else if(r==='FE'){lanes[0].push(i);lanes[1].push(i)}else{const e=l=>lanes[l].at(-1)??-1;lanes[e(2)<=e(1)?2:1].push(i)}});
@@ -166,9 +165,8 @@ const copies=[-1,0,1];if(W<3900)copies.push(2);
 $('rows').innerHTML=copies.map(c=>H.replace(/left:(\d+)px/g,(_,x)=>`left:${+x+c*W}px`).replace(/<button/g,`<button data-c="${c}"${c?' tabindex="-1" aria-hidden="true"':''}`)).join('');
 const T=$('track'),R=$('rows'),V=$('view'),clips=[...R.querySelectorAll('[data-i]')];
 let cur=-1,frame=0,playing=false,pos=0,last=0,vis=true,held=false,glide=null,vel=0,wake=0;
-const Yp={l1:'14%',l2:'8%',l3:'6%',l4:'10%',l5:'2%',l0:'20%',f7:'10%',f1:'8%',f4:'30%',f8:'12%',f9:'4%',n0:'0%',n1:'0%',n2:'6%',n3:'8%',n4:'50%',n5:'0%',n6:'0%',n7:'4%',n8:'50%',n9:'12%',n10:'15%',f10:'4%'};
-let want='';const pic=(n,alt)=>{want=n;const m=new Image();m.src=`img/${n}.webp`;m.alt=alt;const s=soft.test(n);m.className=s?'sm':'';m.style.setProperty('--y',Yp[n]||'25%');if(n==='n9')m.style.setProperty('--x','22%');
-const put=()=>{if(want!==n)return;V.querySelectorAll(':scope>img,:scope>i').forEach(e=>e.remove());V.prepend(m);if(s){const b=document.createElement('i');b.style.backgroundImage=`url(img/${n}k.webp)`;V.prepend(b)}};m.decode().then(put,put)};
+let want='';const pic=(n,alt)=>{want=n;const m=new Image();m.src=`img/${n}.webp`;m.alt=alt;
+const put=()=>{if(want!==n)return;V.querySelectorAll(':scope>img,:scope>i').forEach(e=>e.remove());const b=document.createElement('i');b.style.backgroundImage=`url(img/${n}k.webp)`;V.prepend(b,m)};m.decode().then(put,put)};
 const mark=f=>clips.forEach(b=>b.setAttribute('aria-pressed',f(b)));
 const links=id=>['watch','big'].forEach(k=>{$(k).hidden=!id;$(k).href=id?'https://www.youtube.com/watch?v='+id:'#'});
 const show=i=>{if(i===cur)return;cur=i;frame=0;const [t,,r,c,,id,im,,tbc]=J[i];mark(b=>+b.dataset.i===i);pic(im[0],t);
