@@ -8,5 +8,6 @@
 - One typeface (Mona Sans), kept quiet.
 - Brand logos rather than names.
 - Videos play on the page.
-- Work section: "Millions of views", then channels and brands as two separate groups, all visible at once with no slider. Channels are face and name first, with followers as a small tag on the picture.
+- Work section: one large sentence in his voice with faces beside the names. The words film, edit and take photos use the timeline track colors. Each name jumps to that clip. Brand logos follow under one casual line. No headings like "Channels" or "Millions of views", and no follower counts here.
+- Voice: first person, humble, casual, grateful. Say what he did and who it was for, and let the names carry it. No "biggest", "best" or "confident" claims about himself.
 - No photo strips. His event photos and the pictures of him were cut because they weren't strong enough.
